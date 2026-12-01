@@ -1,5 +1,4 @@
 import mdx from "@astrojs/mdx";
-import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 import playformCompress from "@playform/compress";
@@ -31,7 +30,6 @@ export default defineConfig({
         borderRadius: "0.75rem",
       },
     }),
-    partytown({ config: { forward: ["dataLayer.push"] } }),
     mdx({
       rehypePlugins: [[rehypeExternalLinks, { target: "_blank", rel: [] }]],
     }),
