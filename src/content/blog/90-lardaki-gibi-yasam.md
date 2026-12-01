@@ -6,16 +6,19 @@ categories:
 - Yaşam
 tags:
 - Odaklanma
-- Sade Yaşam	
+- Sade Yaşam
 - Dijital Detoks
 - Konsantrasyon
 - Teknoloji Bağımlılığı
 - 90 lar
 ---
-İyi hissetmek için karmaşık şeylere ihtiyacın yok, 90'lardaki gibi yaşamaya çalışsan, bazı alışkanlıklar edinsen yeterli olur.
-Dijitalin yaygınlaşması ile fazla hızlı yaşadağımızı düşünüyorum, bazen yavaşlamak gerekiyor.
+
+İyi hissetmek için karmaşık şeylere ihtiyacın yok, 90'lardaki gibi yaşamaya çalışsan ve bu yönde bazı alışkanlıklar edinsen yeterli olur.
+
+Dijitalin yaygınlaşması ile fazlaca hızlı yaşadağımızı düşünüyorum, bazen sadece biraz yavaşlamak gerekiyor.
 
 # 90'lardaki Gibi Yaşamak İçin Önerilerim
+
 1. Telefonunu evde bırak ve sadece yürüyüşe, koşuya, bisiklet sürmeye kısacası açık havada spor yapmaya çık
 2. Bazen hiçbir plan yapma, hatta biraz sıkıl! Telefona bakma, kitap okuma, tv izleme, mutfakta birşeyler ile uğraşma, sadece sıkılacak bir zaman bul
 3. Telefonunda ekran kaydırmak, oyun oynamak yerine gerçek bir kitap oku, kitaba dokun.
@@ -27,9 +30,12 @@ Dijitalin yaygınlaşması ile fazla hızlı yaşadağımızı düşünüyorum, 
 9. Sevdiklerinizle mesajlaşmak yerine yüz yüze iletişim kurabileceğiniz aktiviteler planlayın
 10. Gösterişsiz, filtresiz ve yavaş anlar yaşa, sade bir hayat kur.
 
-Unutmayın, asıl lüks her zaman ulaşılabilir olmak ya da her anınınızı sergilemek değildir. Kendi zamanınızı ve dikkatini ne kadar kontrol edebiliyor iseniz o kadar lükse sahipsiniz demektir.
+Unutmayın, asıl lüks her zaman ulaşılabilir olmak ya da her anınınızı sergilemek değildir.
+
+Kendi zamanınızı ve dikkatini ne kadar kontrol edebiliyor iseniz o kadar lükse sahipsiniz demektir.
 
 Gösterişten uzak, sade bir yaşam kurmak bizim elimizde.
 
-Ben en çok bisiklet sürerken ve kitap okurken zamanın yavaşladığını, dijital dünyadan uzaklaştığımız hissediyorum.
+Ben en çok bisiklet sürerken ve kitap okurken zamanın yavaşladığını, dijital dünyadan uzaklaştığımı hissediyorum.
+
 Peki ya sen ne yaparken bunu hissediyorsun?
