@@ -18,6 +18,9 @@ en:
     readTime: minutes
     share: Share
     shareCard: Share this article
+    copyLink: Copy Link
+    copied: Copied
+    copyFailed: Copy failed
     close: Close
     learnMore: Learn more
     allTags: All Tags
@@ -81,8 +84,11 @@ tr:
     nextPage: Daha eski gönderiler
     wordCount: kelime
     readTime: dakika
-    share: Paylaş
+    share: Bunu Paylaş
     shareCard: Bu makaleyi paylaş
+    copyLink: Bağlantıyı Kopyala
+    copied: Kopyalandı
+    copyFailed: Kopyalama başarısız
     close: Kapat
     learnMore: Daha fazla bilgi edin
     allTags: Tüm Etiketler
@@ -148,6 +154,9 @@ zh:
     readTime: 分钟
     share: 分享
     shareCard: 分享这篇博客
+    copyLink: 复制链接
+    copied: 已复制
+    copyFailed: 复制失败
     close: 关闭
     learnMore: 了解更多
     allTags: 所有标签

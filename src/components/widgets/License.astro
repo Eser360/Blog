@@ -45,11 +45,46 @@ const socialLinks = [
 
 <hr />
 <div class="container p-0">
+  <div class="flex flex-wrap items-center justify-end gap-4 mb-2">
+    <!-- Metin Kısmı -->
+    <div class="text-right text-sm text-base-content/60 italic">
+      <Icon name="ri:heart-line" class="w-4 h-4 inline-block align-text-bottom text-error" /> Okuduğunuz için teşekkürler!
+      <br />
+      <Icon name="ri:stackshare-line" class="w-4 h-4 inline-block align-text-bottom text-error" />
+      Bu yazıyı paylaşarak daha fazla kişiye ulaşmasını sağlayabilirsiniz.
+    </div>
+
+    <!-- Share Button -->
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button class="btn btn-primary btn-outline" onclick="share_modal.showModal()">
+        {t("label.share")}
+        <Icon name="ri:share-line" class="w-5 h-5" />
+      </button>
+      <span class="copy relative inline-flex items-center">
+        <button
+          type="button"
+          class="btn btn-secondary btn-outline copy-button"
+          command="--copy"
+          commandfor="share-post-url"
+          data-copied-text={t("label.copied")}
+          data-failed-text={t("label.copyFailed")}
+        >
+          <span>{t("label.copyLink")}</span>
+          <Icon name="ri:file-copy-line" class="w-5 h-5 copy-icon-default" aria-hidden="true" />
+          <Icon name="ri:check-line" class="w-5 h-5 copy-icon-success" aria-hidden="true" />
+        </button>
+        <span class="copy-tip" role="status"></span>
+      </span>
+    </div>
+  </div>
+  <span id="share-post-url" class="sr-only">{String(url)}</span>
+
+  <br />
   <div class="card bg-base-200 overflow-visible">
     <div class="card-body relative p-4 sm:p-6 lg:p-6">
       <!-- Abone Button -->
-      <h3>Aylık bültenimize abone olun</h3>
-      <p>Yeni yazılar ve içerikler doğrudan e-posta kutunda. Spam yok, dilediğin zaman çıkabilirsin</p>
+      <h3>Daha fazlasına hazır mısın?</h3>
+      <p>Aylık bültene abone ol. Spam yok, dilediğin zaman çıkabilirsin</p>
       <a
         href="https://eser-sevinc.kit.com/bulten"
         target="_blank"
@@ -62,10 +97,9 @@ const socialLinks = [
   </div>
   <br />
   <div class="text-right text-sm text-base-content/60 italic mb-2">
-    <Icon name="ri:heart-line" class="w-4 h-4 inline-block align-text-bottom text-error" /> Okuduğunuz için teşekkürler!<br
-    />
-    <Icon name="ri:stackshare-line" class="w-4 h-4 inline-block align-text-bottom text-error" /> Bu yazıyı paylaşarak daha
-    fazla kişiye ulaşmasını sağlayabilirsiniz.
+    <Icon name="ri:heart-line" class="w-4 h-4 inline-block align-text-bottom text-error" /> Bu yazıyı paylaşarak ve abone
+    olarak destek olabilirsiniz.
+    <br />
   </div>
 
   <div class="card bg-base-200 overflow-visible">
@@ -133,13 +167,6 @@ const socialLinks = [
           </a>
         </div>
       </div>
-      <!-- Share Button -->
-      <div class="flex justify-end mt-4">
-        <button class="btn btn-primary btn-outline" onclick="share_modal.showModal()">
-          {t("label.share")}
-          <Icon name="ri:share-line" class="w-5 h-5" />
-        </button>
-      </div>
     </div>
   </div>
 
@@ -204,5 +231,133 @@ const socialLinks = [
     :global(.card-body .btn-tag) {
       text-decoration: none;
     }
+
+    .copy-button {
+      min-inline-size: 24px;
+      min-block-size: 24px;
+    }
+
+    .copy-icon-success {
+      display: none;
+    }
+
+    .copy-button[data-copied] .copy-icon-default {
+      display: none;
+    }
+
+    .copy-button[data-copied] .copy-icon-success {
+      display: inline-block;
+    }
+
+    .copy-tip {
+      position: absolute;
+      inset-block-end: calc(100% + 0.5rem);
+      inset-inline-end: 0;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      background-color: oklch(var(--b1));
+      color: oklch(var(--bc));
+      border: 1px solid oklch(var(--bc) / 0.15);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+      transform: translateY(4px);
+      transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+    }
+
+    .copy-button[data-copied] + .copy-tip,
+    .copy-button[data-failed] + .copy-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-tip {
+        transform: none;
+        transition: opacity 0.15s ease;
+      }
+    }
   </style>
+
+  <script>
+    const copyTimers = new WeakMap<Element, number>();
+    let lastAnnouncement = "";
+
+    function reportCopy(button: HTMLElement, ok: boolean) {
+      const tip = button.nextElementSibling as HTMLElement | null;
+      if (!tip) return;
+      clearTimeout(copyTimers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+
+      let message = ok ? button.dataset.copiedText || "Copied" : button.dataset.failedText || "Copy failed";
+      if (message === lastAnnouncement) message += "\u00A0";
+      lastAnnouncement = message;
+
+      tip.textContent = "";
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      requestAnimationFrame(() => {
+        tip.textContent = message;
+      });
+
+      copyTimers.set(
+        button,
+        window.setTimeout(() => {
+          button.removeAttribute("data-copied");
+          button.removeAttribute("data-failed");
+          tip.textContent = "";
+        }, 2000),
+      );
+    }
+
+    async function copyTargetText(button: HTMLElement, target: HTMLElement) {
+      const text = target.matches("input, textarea")
+        ? (target as HTMLInputElement | HTMLTextAreaElement).value
+        : (target.innerText || target.textContent || "").trim();
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        reportCopy(button, true);
+      } catch {
+        reportCopy(button, false);
+      }
+    }
+
+    if ("CommandEvent" in window) {
+      document.addEventListener(
+        "command",
+        (event: Event) => {
+          const cmdEvent = event as Event & {
+            command?: string;
+            source?: Element | null;
+          };
+          if (
+            cmdEvent.command?.startsWith("--copy") &&
+            cmdEvent.source instanceof HTMLElement &&
+            cmdEvent.target instanceof HTMLElement
+          ) {
+            copyTargetText(cmdEvent.source, cmdEvent.target);
+          }
+        },
+        true,
+      );
+    } else {
+      document.addEventListener("click", (event: MouseEvent) => {
+        if (event.defaultPrevented || !(event.target instanceof Element)) return;
+        const button = event.target.closest('button[command^="--copy"]');
+        if (!(button instanceof HTMLElement)) return;
+        const targetId = button.getAttribute("commandfor");
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (target) copyTargetText(button, target);
+      });
+    }
+  </script>
 </div>
