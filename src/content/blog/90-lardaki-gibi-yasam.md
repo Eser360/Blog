@@ -38,4 +38,4 @@ Gösterişten uzak, sade bir yaşam kurmak bizim elimizde.
 
 Ben en çok bisiklet sürerken ve kitap okurken zamanın yavaşladığını, dijital dünyadan uzaklaştığımı hissediyorum.
 
-Peki ya sen ne yaparken bunu hissediyorsun?
+Peki ya sen ne yaparken bunu hissediyorsun? Yorumlarda düşünçelerini paylaşmayı unutma!
