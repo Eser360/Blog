@@ -4,7 +4,7 @@ import { USER_NAME, DATE_FORMAT, t } from "@config";
 import type { PostData } from "@interfaces/data";
 import { Icon } from "astro-icon/components";
 import PostFilter from "./PostFilter.astro";
-import Giscus from "@/components/Giscus.astro";
+import Waline from "../../components/comments/Waline.astro";
 
 const { title, url, pubDate, badge, categories = [], tags = [], word, time } = Astro.props as PostData;
 const displayDate = pubDate ? dayjs(pubDate).format(DATE_FORMAT) : "";
@@ -95,6 +95,12 @@ const socialLinks = [
       </a>
     </div>
   </div>
+  <br />
+  <!-- Add the comment section -->
+  <section class="comments">
+    <h2>Yorumlar</h2>
+    <Waline serverURL="https://yorumlar.esersevinc.com.tr/" />
+  </section>
   <br />
   <div class="text-right text-sm text-base-content/60 italic mb-2">
     <Icon name="ri:heart-line" class="w-4 h-4 inline-block align-text-bottom text-error" /> Bu yazıyı paylaşarak ve abone
