@@ -2,6 +2,7 @@
 interface Props {
   serverURL: string;
   lang?: string;
+  locale?: Record<string, string>;
   dark?: string;
   emoji?: string[];
   meta?: string[];
@@ -10,9 +11,68 @@ interface Props {
   pageview?: boolean;
 }
 
+const defaultTrLocale: Record<string, string> = {
+  nick: "Takma Ad",
+  nickError: "Takma ad en az 3 karakter olmalıdır.",
+  mail: "E-posta",
+  mailError: "Lütfen geçerli bir e-posta adresi girin.",
+  link: "Web Sitesi",
+  optional: "İsteğe bağlı",
+  placeholder: "Söz sende. Bir soru, bir yorum, bir not...",
+  sofa: "Henüz yorum yok.",
+  submit: "Gönder",
+  like: "Beğen",
+  cancelLike: "Beğeniyi kaldır",
+  reply: "Yanıtla",
+  cancelReply: "Yanıtı iptal et",
+  comment: "Yorumlar",
+  refresh: "Yenile",
+  more: "Daha fazla yükle...",
+  preview: "Önizleme",
+  emoji: "Emoji",
+  uploadImage: "Görsel Yükle",
+  seconds: "saniye önce",
+  minutes: "dakika önce",
+  hours: "saat önce",
+  days: "gün önce",
+  now: "az önce",
+  uploading: "Yükleniyor",
+  login: "Giriş Yap",
+  logout: "Çıkış Yap",
+  admin: "Yönetici",
+  sticky: "Sabitlendi",
+  word: "Kelime",
+  wordHint: "Lütfen $0 ile $1 kelime arasında bir yorum yazın!\n Mevcut kelime sayısı: $2",
+  anonymous: "Anonim",
+  level0: "Cüceler",
+  level1: "Hobbitler",
+  level2: "Entler",
+  level3: "Büyücüler",
+  level4: "Elfler",
+  level5: "Maiar",
+  gif: "GIF",
+  gifSearchPlaceholder: "GIF Ara",
+  profile: "Profil",
+  approved: "Onaylandı",
+  waiting: "Beklemede",
+  spam: "Spam",
+  unsticky: "Sabitlemeyi kaldır",
+  oldest: "En eski",
+  latest: "En yeni",
+  hottest: "En popüler",
+  reactionTitle: "Ne düşünüyorsunuz?",
+  commentUnderReview:
+    "Yorumunuz inceleme altında ve şu an yalnızca sizin tarafınızdan görülebilir. Onaylandıktan sonra herkese açık hale gelecektir.",
+  subPostComment: "Bu yazının yorumlarına abone ol",
+  subSiteComment: "Bu sitenin yorumlarına abone ol",
+  subscribeToReplies: "Yorumlarınıza gelen yanıtlara abone ol",
+  deleteConfirm: "Bu yorumu silmek istediğinize emin misiniz?",
+};
+
 const {
   serverURL,
-  lang = "en",
+  lang = "tr",
+  locale = lang === "tr" ? defaultTrLocale : undefined,
   dark = "html[data-theme-type='dark']",
   emoji = ["https://unpkg.com/@waline/emojis@1.1.0/weibo", "https://unpkg.com/@waline/emojis@1.1.0/bilibili"],
   meta = ["nick", "mail", "link"],
@@ -31,6 +91,7 @@ const {
   define:vars={{
     serverURL,
     lang,
+    locale,
     dark,
     emoji,
     meta,
@@ -50,6 +111,7 @@ const {
       serverURL,
       path: location.pathname,
       lang,
+      ...(locale ? { locale } : {}),
       dark,
       emoji,
       meta,

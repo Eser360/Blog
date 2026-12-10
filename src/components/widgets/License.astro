@@ -96,11 +96,12 @@ const socialLinks = [
     </div>
   </div>
   <br />
-  <!-- Add the comment section -->
-  <section class="comments">
-    <h2>Yorumlar</h2>
-    <Waline serverURL="https://yorumlar.esersevinc.com.tr/" />
-  </section>
+  <div class="card bg-base-200 overflow-visible">
+    <!-- Add the comment section -->
+    <section class="comments relative p-2 sm:p-3 lg:p-3 !pt-0">
+      <Waline serverURL="https://yorumlar.esersevinc.com.tr/" />
+    </section>
+  </div>
   <br />
   <div class="text-right text-sm text-base-content/60 italic mb-2">
     <Icon name="ri:heart-line" class="w-4 h-4 inline-block align-text-bottom text-error" /> Bu yazıyı paylaşarak ve abone
