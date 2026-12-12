@@ -1,0 +1,65 @@
+---
+title: "2026 Yılı Biterken Blogdaki Yenilikler ve Gelecek Planları"
+description: "Bloga yaptığım eklemeler ile birlikte, blogu biraz daha kişiselleştirerek daha da bir blog, blog kere blog havasına soktum. Biraz da gelecek planlarından bahsettim."
+pubDate: 2026-12-12
+categories:
+- Teknoloji
+tags:
+- Blog
+- Yılın Özeti
+---
+
+Evet sevgili okur,bir yılın daha sonuna gelirken bazı gelişmelerden bahsetmek istedim.
+
+Bu yıl ne demiştik bu yıl [Ne Yersen O'sun - Ne Okursan O'sun](/blog/ne-yersen-o-sun-ne-okursan-o-sun/) ve [Okumak Önemlidir, Sizi Geliştirir](/blog/okumak-onemlidir-sizi-gelistirir/) o yüzden yazmaya ve okumaya devam edeceğimiz bir yıl diliyorum kendime ve herkese.
+
+Youtube ve Podcastler bu dönemde popüler olsa da okuma her zaman önemli olacaktır, artan yapay zeka içerikleriyle birlikte, gerçek bir insanın yazmasının değeri kadar bunu okuyacak birilerinin olması da son derece değerli bir konu olduğunu düşünüyorum.
+
+Bu blogu 1,5 yıl kadar önce açmıştım, tabi blog yazma geçmişim daha eskiye dayanıyor, hayalmeyal.org sitesini 18  yıl boyunca güncel bir şekilde ayakta tutmuştum, orası misyonunu tamamladığı için kapatma kararı almış ve bulunduğunuz blogu açmaya karar vermiştim.
+
+Geçen 1.5 yıl içerisinde aklımda olan ama üşendiğim için bir tülü yapmaya fırsat bulamadığım bazı eklemeler yaptım. Üşendim çünkü bu yıl bir bebeğimiz oldu, yorucu geçen bir dönemdi. Yaptığım bütün ekstra işleri erteledim, işim, eşim ve bebeğimiz haricindeki tüm konularda minimum çaba ile ilerledim bu dönemde.
+
+Geçtiğimiz ay ve bu ay biraz ekstra zamanın olmaya başladı ve hemen bu fırsatı değerlendirdim.
+
+Bloga yaptığım eklemeler ile birlikte, blogu biraz daha kişiselleştirerek daha da bir blog, blog kere blog havasına soktum 😃
+
+## Blogda yeni neler var?
+
+### Yorum Özelliği;
+
+**Artık tüm blog yazılarına yorum yapabilirsiniz.** Blogum Astro altyapısını kullanıyor ve astro'nun keni içerisinde bir yorum özelliği bulunmuyor. Yorum özelliğini eklemek için Astro altyapısı ile uyumlu Waline yorum sistemini entegre ettim. Entegre ederken Waline'in kendi rehberini takip ettim, rehberdeki arayüzlerde biraz değişiklikler olsa da son derece yardımcı oldu. Özetlemek gerekir ise, Vercel üzerinden hazır kodu Deploy ediyorsunuz ve  Neon ile ücretsiz veritabanı oluşturup, yorum sistemini Astro sitenize entegre ediyorsunuz. Biraz CSS ile özelleştirdim, karanlık ve aydıklık temaya uyumlu oldu. Bu kadar basit. Ayrıca Türkçe'ye de çevirdim, tam istediğim gibi oldu. Belki detaylı bir yazısını yazarım.
+
+### Bülten Aboneliği
+
+Blog yazılarının altına [**Abone Ol**](https://eser-sevinc.kit.com/bulten) butonu ekledim. Abonelik formunu sitenin içerisine gömmek istemedim, böyle harici formlar siteyi yavaşlatıyor, bu nedenle kullanmamayı tercih ediyorum. Harici form olarak sadece iletişim formu kullanıyorum o da sadece iletişim sayfasında olduğu için sitenin hızını etkilemiyor. Her yazının atlında harici bir form, harici iletişim kurulan sunucudaki gecikme ya da bağlantı problemlerinde siteyi kilitler. Belki ileride doğrudan kendi barındırdığım bir form kullanır isem ekleyebilirim. Ama bence Abone olmak isteyen linkle form sayfasına gitmesi daha iyi bir seçenek, abone olmak isteyen dikenine katlanır diye düşünüyorum.  
+Yeterince abonem olur ise, blog yazılarını da içeren, ilave olarak internette gördüğüm <ins>**şeyleri**</ins> de dahil edeceğim aylık bir bülten yayımlamayı düşünüyorum.  
+Aylık bülteni web sitesi üzerinden de yayımlamayı planlıyorum, bu sonraki geliştirme olacak. Böylece web sitesi üzerinden bülteni görüp içeriğini beğenenler bültene abone olur, en azından neye abone olacağını bilir. Blog yazıları ile de iç içe karışmamış olur. [Detayı aşağıdaki başlıkta.](#heading-7)
+
+### Benzer Yazılar
+
+Blog yazılarının en altına **Benzer Yazılar** ekledim. Uygun şartları sağlayan benzer yazılardan dört tanesini gösteriyor.  
+Çalışma mantığını oldukça basit tuttum; ilk önce aynı kategorideki ve aynı etikete sahip yazıları listeliyor, kategorisi aynı olan ve en çok etiket benzerliği olandan, en aza doğru yazıları listeliyor, eğer dört tane benzer yazı bulamadı ise kategori dışı yazılardan aynı etikete sahip yazılara bakıyor, burada da yine en çok etiket eşleşmesinden en az etiket eşleşmesine doğru benzerlik arıyor, bunu da kontrol ettikten sonra hala dört tane benzer yazı bulamadı ise, bu şekilde tamamlıyor. Yani illa ki dört tane yazı göstermek için bir kural eklemedim. Şu an için bazı kategorilerdeki yazılarda dört yazı ile eşleşme sağlayamıyor ama ileride yazı sayısı arttıkça aynı kategoriden yazılar ile eşleşme oranı da artacaktır hatta dört yazıyı aynı kategoriden bulacaktır. Harici scriptler olduğu için biraz site hızını azalttı PageSpeed Insights'da %98 ve üzeri çıkan yazılar şimdi %85-90 civarında çıkıyor, bu da yorumların dikeni, yorumlar için katlanılabilir bir durum.
+
+### Yazıyı Paylaş Butonu
+
+Blog yazılarının altında bulunan P**aylaş** butonunun yerini değiştirdim, biraz aşağılarda kalıyordu, ayrıca okuyucunun, yazıyı istediği platformda paylaşabilmesini kolaylaştırmak için yazının linkini kopyalayacağı bir buton da ekledim Paylaş butonunun yanına, önceden bu buton yoktu, yazı url'sini tarayıcıdan kopyalamak gerekiyordu, zahmetli bir süreç, üzerine düşünme gerektirmeyen bu tür işleri kolaylaştırmayı kullanıcı deneyimi açısından faydalı buluyorum.
+
+### **Kitaplık Sayfası**
+
+**Kitaplık** bölümünün görünümünü ve işleyişini tamamen farklı bir metoda değiştirdim. Daha önceden blog yazısı olarak Kitaplık kategorisinde yazdığım yazıları, bu sayfaya değişik bir formatta manuel ekliyordum. Şu an bu format blog yazsıının içerisinde, tablo olarak görünüyor. Şimdi Kitaplık kategorisindeki yazıları otomatik çekiyorum bu sayfaya, elle yazı eklemek bir yerden sonra yorucu olacaktı, böylece şimdiden tedbirimi almış oldum. Okumayı çok seviyorum, vaktim oldukça TV izlemek veya Telefon seyretmek yerine spor yapmayı veya bir şeyler okumayı tercih ediyorum. Daha çok kitap incelemesi ekliyor olacağım, o yüzden böyle bir değişiklik şarttı.
+
+### Hakkımda Sayfası
+
+İnternette her yerde fotoğrafımın olmasını sevmiyorum, bu nedenle hakkımda bölümündeki görselimi **avatar** görseli ile değiştirdim. Böylesi mahremiyete daha yakın.
+
+## İleride Neler gelecek?
+
+- Blogroll'a daha fazla blog eklemek istiyorum, takip ettiğim bloglardan güncel kalanları derleyip ekleyeceğim. Maalesef, Türkçe bloglarda doğru düzgün güncel kalan blog kalmadı geçmişten takip ettiklerimde, varsa önerileriniz memnuniyet duyarım.
+- Yukarıda da belirtmiştim, detaylandırmak isterim. Bülten için blog alt yapısına benzer ama daha sade bir alt yapıda aylık, belki ileride haftalık bir bülten yayımlamak istiyorum. Bu bültende **o ay yayımlanan yazıların başlıkları ve kısa bir özeti** olacak. Yazı olarak yayımlamadığım ama **paylaşmak istediğim notlar**, internette rastladığım **ilgimi çeken şeyler**, **spor ile ilgili bir iki öğretici ve harekete geçirici bilgi**, o ayın gündemine dair bir soru, belki anket vb... biraz da interaktif bir içerik konsepti düşünüyorum. Bunu da yıl bitmeden alt yapısını hazırlayıp yeni yıl ile birlikte başlatmayı planlıyorum.
+- Bir de yazılara beğeni düğmesi eklemeyi düşünüyorum. Yazıyı beğenen kişiler yorum yapmaya uzak oluyor ama yazıyı beğendiğine dair bir düğmeye tıklamaya daha yakın oluyor. Böylece blogda en çok beğenilen yazılar listesi de çıkar, diğer kişilere de referans olabilir. Buna ilave olarak en çok okunan yazılar da listelenebilir ama bunlar hep siteyi yavaşlatan şeyler. Wordpress kullananlar bilir her eklenti, alt yapının içine eder, hızını düşürür, sırf bu nedenlerden dolayı wordpress alt yapısını uzun yıllardır kullanmıyorum, Astro alt yapısını statik ve minimum kod içerdiği için seviyorum, çokta bir şey eklemek istemiyorum açıkçası. Hafif bir kod ile çözebilirsem eklerim yoksa lazım da değil.
+- Aslında kafamda başka bir proje daha var. Bu proje tüm gerçek blog yazarlarının ve blog okuyucularının faydasına olacağını düşündüğüm bir proje.  
+    Tüm blog sahipleri bu sisteme iletişim formu/mail ile başvurup bazı bilgilerini iletecekler, URL, Kısa Açıklama, RSS gi,bi basit bir kça bilgiler.  
+    Web sitesinde bu blogların yazıları yayımlanacak. Her yazı eşit şartlarda başlayacak, oy alan yukarıya tırmanacak, günler ilerledikçe oyların etkisi azalacak (basit bir formül ile), böylece her zaman yeni yazılara yer açılacak.  
+    Popüler, En yeniler, Rastgele gibi listeler blog yazıları listelenecek, Hacker News benzeri ama sadece Türkçe bloglar için ve gerçek bloglar için, başvuruları manuel kontrol edeceğim, SEO içerikli gelir odaklı,YZ içerikli blogları sisteme dahil etmeyeceğim. Benim her zaman kullandığım tabir ile "eciş bücüş bloglar" olacak, gerçek kişilerin, gerçek duygularını aktardıkları bloglar.  
+    Ayrıca kategoriye göre de yazıları ayırmak güzel olur ama bu kategorilendirme nasıl olur emin değilim. Zira RSS den gelen yazıdaki kategorileri baz alamam ortalık cümbüş olur, belki başvuru sırasında blogun kategorisini de isterim (ön tanımlı kategorilerden seçebileceği) ama örneğin seyahat blogu kategorisi seçer ama bir yazısında spor ya da baka bir konudan bahseder ise, hatalı kategorileme olur, buna bir formül bulamadım düşüncede, uygulamda belki bir fikir gelir.  
+    Böylece blog yazarları daha çok blog okuyucusuna erişim sağlamış olur. Blog okumak isteyipte sosyal medya çöplüğünden dolayı gerçek blog yazılarını bulamayan okuyucu için de güzel bir kaynak olmuş olur. Bakalım vakit bulursam ayrı bir site olarak bunu da yapmak istiyorum.
