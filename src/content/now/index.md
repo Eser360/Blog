@@ -4,7 +4,7 @@ description: "Şu anda odaklandığım konuları derlediğim, mevcutta neler yap
 updatedAt: "2026-12-15"
 ---
 
-<small>Bu, Derek Sivers'tan ilham alınarak oluşturulmuş bir /[now sayfasıdır.](https://nownownow.com/about) Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı, nelere odaklandığımı ve hayatımı yansıtacak şekilde düzenli olarak güncellediğim sayfamdır.</small>
+<small>Bu, Derek Sivers'den ilham alınarak oluşturulmuş bir /[now sayfasıdır.](https://nownownow.com/about) Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı ve hayatımı yansıtacak şekilde düzenli (yaklaşık ayda bir) olarak güncellediğim sayfamdır.</small>
 
 ---
 
