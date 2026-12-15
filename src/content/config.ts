@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import Now from "@/pages/now.astro";
 
 const blog = defineCollection({
   type: "content",
@@ -12,17 +13,17 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     categories: z
       .array(z.string())
-      .refine((items) => new Set(items).size === items.length, {
+      .refine(items => new Set(items).size === items.length, {
         message: "categories must be unique",
       })
       .optional(),
     tags: z
       .array(z.string())
-      .refine((items) => new Set(items).size === items.length, {
+      .refine(items => new Set(items).size === items.length, {
         message: "tags must be unique",
       })
       .optional(),
   }),
 });
 
-export const collections = { blog };
+export const collections = { blog, Now };

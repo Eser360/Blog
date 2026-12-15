@@ -23,6 +23,11 @@ site:
       href: /about
       svg: "material-symbols:info-outline-rounded"
       target: _self
+    - id: now
+      text: Şimdi
+      href: /now
+      svg: "material-symbols:today-outline-rounded"
+      target: _self
     - id: blog
       text: Blog
       href: /blog
