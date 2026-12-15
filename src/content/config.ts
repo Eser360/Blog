@@ -26,4 +26,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog, Now };
+export const collections = { blog, now };
