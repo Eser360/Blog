@@ -1,6 +1,6 @@
 ---
 title: "Şimdi"
-description: "Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı, nelere odaklandığımı ve hayatımı yansıtacak şekilde düzenli olarak güncellediğim sayfamdır."
+description: "Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı ve hayatımı yansıtacak şekilde düzenli olarak güncellediğim sayfamdır."
 updatedAt: "2026-12-15"
 ---
 
@@ -8,11 +8,13 @@ updatedAt: "2026-12-15"
 
 ---
 
-#### Güncelleme Tarihi: 12.2026
+**_Tebrikler, "deminden şimdiye geldiniz!"_**
+
+#### Güncelleme Tarihi: 15.12.2026
 
 ## Genel
 
-Bu aralar blogla ilgili bazı geliştirmeler yaptım ve yapmaya devam ediyorum, merak edenler için bu yazıya bakabilir.
+Bu aralar blogla ilgili bazı geliştirmeler yaptım ve yapmaya devam ediyorum, merak edenler için [bu yazıya](/blog/yilin-ozeti-blog-2026) bakabilir.
 
 Bilgisayar oyunlarından fazlaca uzaklaştım. Cyberpunk 2077: Ultimate Edition aldım, bunu oynayacağım.
 
