@@ -1,5 +1,4 @@
 import { defineCollection, z } from "astro:content";
-import Now from "@/pages/now.astro";
 
 const blog = defineCollection({
   type: "content",
@@ -23,6 +22,15 @@ const blog = defineCollection({
         message: "tags must be unique",
       })
       .optional(),
+  }),
+});
+
+const now = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    updatedAt: z.coerce.date().optional(),
   }),
 });
 
