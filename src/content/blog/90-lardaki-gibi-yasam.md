@@ -28,11 +28,11 @@ Dijitalin yaygınlaşması ile fazlaca hızlı yaşadağımızı düşünüyorum
 7. Cilt bakım rutinleri cart curtla uğraşmak yerine, yediklerinde cildini besle
 8. Sonuç odaklı olmayan, sadece keyif aldığın en az bir hobi edin
 9. Sevdiklerinizle mesajlaşmak yerine yüz yüze iletişim kurabileceğiniz aktiviteler planlayın
-10. Gösterişsiz, filtresiz ve yavaş anlar yaşa, sade bir hayat kur.
+10. Gösterişsiz ve yavaş anlar yaşa, sade bir hayat kur.
 
 Unutmayın, asıl lüks her zaman ulaşılabilir olmak ya da her anınınızı sergilemek değildir.
 
-Kendi zamanınızı ve dikkatini ne kadar kontrol edebiliyor iseniz o kadar lükse sahipsiniz demektir.
+Kendi zamanınızı ve dikkatini ne kadar kontrol edebiliyor iseniz o kadar lükse sahipsiniz.
 
 Gösterişten uzak, sade bir yaşam kurmak bizim elimizde.
 
