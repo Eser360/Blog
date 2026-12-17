@@ -6,8 +6,8 @@ import { USER_NAME, USER_SITE, USER_FOOTER_SOCIAL_ICONS } from "@config";
 <footer class="footer bg-base-100 p-10 rounded-xl shadow-lg">
   <aside>
     <svg
-      width="50"
-      height="50"
+      width="25"
+      height="25"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       fill-rule="evenodd"
@@ -19,10 +19,22 @@ import { USER_NAME, USER_SITE, USER_FOOTER_SOCIAL_ICONS } from "@config";
       ></path>
     </svg>
     <p>
-      Bu web sitesi <a href="https://astro.build/" target="_blank" class="font-bold">Astro</a> altyapısı kullanılarak <a href="https://github.com/EveSunMaple/Frosti" target="_blank" class="font-bold">Frosti Template</a>
-      özelleştirilerek oluşturulmuştur.<br />
-      Copyright © <a href={USER_SITE} target="_blank" class="font-bold">{USER_NAME}</a>
+      <a href="/about" class="font-bold">Hakkımda</a> | <a href="/now" class="font-bold">Şimdi</a> | <a
+        href="https://eser-sevinc.kit.com/bulten"
+        class="font-bold"
+        target="_blank">Abone Ol</a
+      > | <a href="/contact" class="font-bold">İletişim</a> | <a href="/guestbook" class="font-bold"
+        >Ziyaretçi Defteri</a
+      > | <a href="/blog/archives" class="font-bold">Arşiv</a>
+      <br />
+      Copyright © <a href="/about" class="font-bold">{USER_NAME}</a>
       {new Date().getFullYear()} - Tüm hakları saklıdır.
+      <br />
+      <a href="https://astro.build/" target="_blank" class="font-bold">Astro</a> | Tema <a
+        href="https://github.com/EveSunMaple/Frosti"
+        target="_blank"
+        class="font-bold">Frosti</a
+      >
     </p>
   </aside>
   <nav>
