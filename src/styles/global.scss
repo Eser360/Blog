@@ -19,14 +19,25 @@
 /* Global styles with nesting support */
 html {
   @apply scroll-smooth;
+  font-family:
+    "Noto Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-weight: 400; /* 200: daha ince, 300: dengeli ince */
+  letter-spacing: 0.015em;
+}
+
+#pagefind-search {
+  --pagefind-ui-font: "Noto Sans", var(--font-sans, system-ui, sans-serif);
 }
 
 kbd {
   @apply kbd;
 }
 
-code {
-  font-size: 0.875em;
+code pre {
+  letter-spacing: 0;
 }
 
 .scrollbar-none {
@@ -226,7 +237,29 @@ code {
     @apply w-6 h-6 transition-transform duration-500;
   }
 }
+// Yalnızca blog yazısı gövdesindeki bağlantılar
+.prose a,
+article a,
+.post-content a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition:
+    text-decoration-color 0.2s ease,
+    color 0.2s ease;
 
+  &:nth-of-type(2n + 1) {
+    text-decoration-color: oklch(var(--p)); // 1. renk: Tema birincil rengi
+  }
+
+  &:nth-of-type(2n + 2) {
+    text-decoration-color: oklch(var(--s)); // 2. renk: Tema ikincil rengi
+  }
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
 // Post list
 .post {
   &-list {
