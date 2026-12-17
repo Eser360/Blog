@@ -24,12 +24,31 @@ html {
     system-ui,
     -apple-system,
     sans-serif;
-  font-weight: 400; /* 200: daha ince, 300: dengeli ince */
-  letter-spacing: 0.015em;
+  font-weight: 350; /* 200: daha ince, 300: dengeli ince */
+  letter-spacing: 0.025em;
 }
 
 #pagefind-search {
   --pagefind-ui-font: "Noto Sans", var(--font-sans, system-ui, sans-serif);
+}
+
+// Yalnızca blog yazısı gövdesindeki yazı boyutu ve satır yüksekliği
+.prose,
+article,
+.post-content {
+  font-family:
+    "Noto Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1.125rem; // 18px (isteğe göre 1.15rem veya 1.25rem yapabilirsiniz)
+  line-height: 1.8; // Ferah satır aralığı (1.75 - 1.9 arası önerilir)
+
+  p,
+  li {
+    font-size: inherit;
+    line-height: inherit;
+  }
 }
 
 kbd {
@@ -259,6 +278,11 @@ article a,
   &:hover {
     text-decoration-thickness: 3px;
   }
+}
+p,
+li {
+  font-size: inherit;
+  line-height: inherit;
 }
 // Post list
 .post {
