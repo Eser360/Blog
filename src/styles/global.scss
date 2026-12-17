@@ -24,7 +24,7 @@ html {
     system-ui,
     -apple-system,
     sans-serif;
-  font-weight: 350; /* 200: daha ince, 300: dengeli ince */
+  font-weight: 400; /* 200: daha ince, 300: dengeli ince */
   letter-spacing: 0.025em;
 }
 
@@ -684,7 +684,6 @@ li {
   --pagefind-ui-border-radius: 0.5rem;
   --pagefind-ui-image-border-radius: 0.5rem;
   --pagefind-ui-image-box-ratio: 3/2;
-  --pagefind-ui-font: var(--font-sans, system-ui, sans-serif);
 
   .pagefind-ui__search-input {
     @apply input input-bordered w-full;
