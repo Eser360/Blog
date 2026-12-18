@@ -256,23 +256,32 @@ code pre {
     @apply w-6 h-6 transition-transform duration-500;
   }
 }
-// Yalnızca blog yazısı gövdesindeki bağlantılar
-.prose a,
-article a,
-.post-content a {
+// Yalnızca blog yazısı gövdesindeki bağlantılar ve footer navigasyon bağlantıları
+.prose a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
+article a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
+.post-content a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
+.footer-links a {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-underline-offset: 6px;
   transition:
     text-decoration-color 0.2s ease,
     color 0.2s ease;
 
   &:nth-of-type(2n + 1) {
     text-decoration-color: oklch(var(--p)); // 1. renk: Tema birincil rengi
+
+    &:hover {
+      color: oklch(var(--p));
+    }
   }
 
   &:nth-of-type(2n + 2) {
     text-decoration-color: oklch(var(--s)); // 2. renk: Tema ikincil rengi
+
+    &:hover {
+      color: oklch(var(--s));
+    }
   }
 
   &:hover {
