@@ -22,12 +22,24 @@ import "@/styles/contactedit.scss";
     <p class="contact-description">
       Aşağıdaki yöntemlerden herhangi birisini kullanarak, benimle iletişime geçebilirsiniz.
     </p><br />
-      <Info><b>Mail Gönder</b> - <a href="mailto:eser360@gmail.com?subject=%C4%B0leti%C5%9Fim%20Formu%20-%20EserSevinc%20Blog">İletişime Geç</a></Info><br />
-      <Info><b>Signal</b> - <a href="https://signal.me/#eu/CMLd22HJMz2jVyj_GFo-KU0uwU2hifce_mRIcS2BhFAnfjTeop1EKLTbTpFqvOnP" target="_blank">EserSevinc.01</a></Info><br />
+    <Info
+      ><b>Mail Gönder</b> - <a
+        href="mailto:eser360@gmail.com?subject=%C4%B0leti%C5%9Fim%20Formu%20-%20EserSevinc%20Blog">İletişime Geç</a
+      ></Info
+    ><br />
+    <Info
+      ><b>Signal</b> - <a
+        href="https://signal.me/#eu/CMLd22HJMz2jVyj_GFo-KU0uwU2hifce_mRIcS2BhFAnfjTeop1EKLTbTpFqvOnP"
+        target="_blank">EserSevinc.01</a
+      ></Info
+    ><br />
     <br />
     <br />
     <h2 class="contact-title">Sosyal Medya Kanalları</h2><br />
-    <Info><b>Mastodon</b> - <a href="https://mastodon.social/@esersevinc" target="_blank">@esersevinc@mastodon.social</a></Info><br />
+    <Info
+      ><b>Mastodon</b> - <a href="https://mastodon.social/@esersevinc" target="_blank">@esersevinc@mastodon.social</a
+      ></Info
+    ><br />
     <br />
     <br />
     <section class="contact-section">
@@ -37,28 +49,52 @@ import "@/styles/contactedit.scss";
 
       <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="805a5934-78ad-40bc-be51-41f648fa8a61" />
-        <input type="hidden" name="subject" value="New Contact Form Submission from Web3Forms" />
-        <input type="hidden" name="from_name" value="My Website" />
-        <input type="hidden" name="redirect" value="https://esersevinc.com.tr/contactt">
-        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+        <input type="hidden" name="subject" value="Web3Forms'tan Yeni İletişim Formu Gönderimi" />
+        <input type="hidden" name="from_name" value="My Blog" />
+        <!-- Redirect to another website (Requires a Paid Plan) -->
+        <input type="hidden" name="redirect" value="https://esersevinc.com.tr/contactt/" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
         <!-- More custom ization options available in the docs: https://docs.web3forms.com -->
 
         <div class="form-group-container">
           <div class="form-group">
             <label for="name" class="form-label">Adınız</label>
-            <input id="name" name="name" class="form-input" placeholder="Ad Soyad" type="text" />
+            <input
+              id="name"
+              name="name"
+              class="form-input"
+              placeholder="Ad Soyad"
+              type="text"
+              required
+              autocomplete="name"
+            />
           </div>
           <div class="form-group">
             <label for="email" class="form-label">E-posta</label>
-            <input id="email" name="email" class="form-input" placeholder="E-posta adresiniz" type="email" />
+            <input
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="E-posta adresiniz"
+              type="email"
+              required
+              autocomplete="email"
+            />
           </div>
           <div class="form-group">
             <label for="phone" class="form-label">Telefon numaranız</label>
-            <input id="phone" name="phone" class="form-input" placeholder="+90 (555) 2223344" type="text" />
+            <input
+              id="phone"
+              name="phone"
+              class="form-input"
+              placeholder="+90 (555) 2223344"
+              type="tel"
+              autocomplete="tel"
+            />
           </div>
           <div class="form-group">
             <label for="message" class="form-label">Mesajınız</label>
-            <textarea class="form-textarea" id="message" name="message" placeholder="Mesajınız"></textarea>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Mesajınız" required></textarea>
           </div>
         </div>
         <button class="form-submit" type="submit">Gönder</button>

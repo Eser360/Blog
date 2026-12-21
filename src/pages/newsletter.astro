@@ -1,0 +1,78 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { t } from "@config";
+import { Icon } from "astro-icon/components";
+import MainCard from "@/components/MainCard.astro";
+import Success from "@/components/mdx/Success.astro";
+import "@/styles/contactedit.scss";
+---
+
+<BaseLayout title="Bülten">
+  <MainCard
+    title="Bülten"
+    description="Aylık olarak yazdığım blog yazıları, internetteki ve fiziki dünyadaki ilgi çekici şeyleri, ürün incelemeleri ve ıvır zıvır ile eğşlenceli bir içerik."
+    textOverlay="BÜLTEN"
+    infoIcon="lucide:contact"
+  >
+    <section class="contact-section">
+      <div class="contact-intro">
+        <h2 class="contact-title">Aylık eğlenceli içeriğe abone ol!</h2>
+        <br />
+        <h3>
+          Aylık olarak yayımlanan blog yazıları (benim ve diğer blogların), internetteki ve fiziki dünyadaki ilgi çekici
+          şeyleri, ürün incelemeleri ve ıvır zıvır ile eğlenceli bir içeriğe katılın
+        </h3>
+        <br />
+        <p>Aylık olarak epostalarınıza ilgi çekici şeylerden oluşan bir içerik gönderiyorum</p>
+        <p>
+          İlk sayı Ocak 2027'de olacak, her zaman ücretsiz abone olabilir ve istediğiniz zaman çıkabilirsiniz. Asla spam
+          mail gönderilmez
+        </p>
+        <br />
+      </div>
+
+      <hr class="border-0 border-t border-solid border-base-content/20 my-6" />
+      <!-- E-posta formu -->
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="805a5934-78ad-40bc-be51-41f648fa8a61" />
+        <input type="hidden" name="subject" value="Yeni Abone" />
+        <input type="hidden" name="from_name" value="Bülten Aboneliği" />
+        <input type="hidden" name="redirect" value="https://esersevinc.com.tr/newsletter" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+        <!-- More custom ization options available in the docs: https://docs.web3forms.com -->
+
+        <div class="form-group-container">
+          <div class="form-group">
+            <label for="email" class="form-label">E-posta *</label>
+            <input
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="E-posta adresiniz..."
+              type="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+        </div>
+        <button class="form-submit" type="submit">Abone Ol</button>
+      </form>
+      <br />
+    <hr class="border-0 border-t border-solid border-base-content/20 my-6" />
+    <br />
+    <div class="flex flex-col items-center text-center">
+        <h2>
+          E-posta ile abone olmak istemezseniz, bülteni farklı şekilde takip edebilirsiniz.
+        </h2>
+        <br />
+        <div id="content" class="prose">
+        <a href="/rss" class="" >RSS üzerinden abone olun</a>
+        <br />
+        <a href="/newsletter">Sayıları web üzerinden görüntüle</a>
+        </div>
+        <br />
+      </div>
+
+    </section>
+  </MainCard>
+</BaseLayout>

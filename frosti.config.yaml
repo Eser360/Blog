@@ -43,11 +43,6 @@ site:
       href: /blogroll
       svg: "material-symbols:supervisor-account-outline-rounded"
       target: _self
-    - id: contact
-      text: İletişim
-      href: /contact
-      target: _self
-      svg: "material-symbols:attach-email-outline-rounded"
     - id: allpages
       text: Tüm Sayfalar
       href: /allpages
