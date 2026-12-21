@@ -1,0 +1,140 @@
+---
+import { Code } from "astro-expressive-code/components";
+import { Icon } from "astro-icon/components";
+import MainCard from "@/components/MainCard.astro";
+import FeatureCard from "@/components/mdx/FeatureCard.astro";
+import GitHubStats from "@/components/mdx/GitHubStats.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Home">
+  <MainCard
+    title="Sayfalara Hoş Geldiniz"
+    description="A modern, responsive, feature-rich blog theme for Astro with dark/light mode and customizable options."
+    textOverlay="SAYFALAR"
+    infoIcon="lucide:info"
+  >
+    <div class="space-y-8">
+      <!-- Hero Section -->
+      <section class="py-6">
+        <div class="flex flex-col items-center text-center">
+          <h2
+            class="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-loose"
+          >
+            🌟 Sayfa Dizini
+          </h2>
+          <p class="text-xl text-base-content/80 max-w-3xl mb-8">
+            Burada blogumdaki tüm sayfalar ve dizinini görebilirsiniz. Burada <a href="/about">Hakkımda</a>, <a
+              href="/now">Şimdi</a
+            > ve <a href="/contact">İletişim</a> gibi sol menüde de gördüğünüz yaygın sayfalar olmakla birlikte, ilginç ve
+            bilgilendirici <a href="/ai">Yapay Zeka</a> ve <a href="/guestbook">Ziyaretçi Defteri</a> gibi sayfalar da var.
+            <br />
+            Kendi blogunuzu oluşturuyor iseniz, size ilham kaynağı olacak harika bir site olan <a
+              href="https://slashpages.net/"><u>Slash Pages</u></a
+            > sayfasına göz atabilirsiniz.
+          </p>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="py-6">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <Icon name="lucide:sparkles" class="w-6 h-6 text-primary" />
+          <span>İşte Blogumdaki Tüm Sayfalar</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 md:auto-rows-fr gap-6 [&>a]:block [&>a]:h-full">
+          <a href="/about" class="block h-full">
+            <FeatureCard
+              title="Hakkımda"
+              description="Benim hakkımda bazı temel bilgiler. Kimim, ne işler yaparım, hobilerim neler vb..."
+              icon="lucide:info"
+              color="oklch(0.7 0.2 30)"
+            />
+          </a>
+
+          <a href="/now" class="block h-full">
+            <FeatureCard
+              title="Şimdi"
+              description="Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı ve hayatımı yansıtacak şekilde düzenli olarak güncellediğim sayfamdır."
+              icon="lucide:clock"
+              color="oklch(0.65 0.2 280)"
+            />
+          </a>
+
+          <a href="/blog">
+            <FeatureCard
+              title="Blog"
+              description="Blog yazıları deyip geçmeyeyim, bir tanımı hak ediyor. Kategoriler bazında yazdığım yazıların düzenli olarak listelendiği sayfa."
+              icon="lucide:notebook-pen"
+              color="oklch(0.6 0.2 160)"
+            />
+          </a>
+
+          <a href="/newsletter">
+            <FeatureCard
+              title="Bülten"
+              description="Aylık olarak yazdığım blog yazıları, internetteki ve fiziki dünyadaki ilgi çekici şeyleri, ürün incelemeleri ve ıvır zıvır ile eğşlenceli bir içerik."
+              icon="lucide:mails"
+              color="oklch(0.74 0.1 239)"
+            />
+          </a>
+
+          <a href="/books">
+            <FeatureCard
+              title="Kitaplık"
+              description="Severek okuduğum ve bazen heyecanlandıran bazen de bitse de gitsek dedirten tüm kitapların bir araya geldiği kitaplık köşem."
+              icon="lucide:book-open"
+              color="oklch(0.74 0.1 286)"
+            />
+          </a>
+
+          <a href="/blogroll">
+            <FeatureCard
+              title="Blog Listesi"
+              description="En sevdiğim ve ilham verici bloglar ile farklı platformlarda içerik üreticilerinden özenle oluşturduğum bir liste. ."
+              icon="lucide:scroll-text"
+              color="oklch(0.74 0.1 350)"
+            />
+          </a>
+
+          <a href="/contact">
+            <FeatureCard
+              title="İletişim"
+              description="Benimle herhangi bir konuda iletişime geçmek için size farklı alternatifler sunduğum sayfa."
+              icon="lucide:contact"
+              color="oklch(0.74 0.1 130)"
+            />
+          </a>
+
+          <a href="/project">
+            <FeatureCard
+              title="Projeler"
+              description="İş hayatımda veya serbest olarak tamamladığım projelerden bazılarının listesi."
+              icon="lucide:chart-gantt"
+              color="oklch(0.74 0.1 69)"
+            />
+          </a>
+
+          <a href="/blog/archives">
+            <FeatureCard
+              title="Arşiv"
+              description="Blog yazılarımın kronolojik olarak listesine bu sayfadan ulaşabilirsiniz."
+              icon="lucide:archive"
+              color="oklch(0.74 0.1 0)"
+            />
+          </a>
+
+          <a href="/guestbook">
+            <FeatureCard
+              title="Ziyaretçi Defteri"
+              description="Ziyaretçi defterine blogum hakkında bir mesaj bırakın. Diğer ziyaretçilerin mesajlarını keşfedin. Geri bildirimleriniz benim için önemli. "
+              icon="lucide:notebook-pen"
+              color="oklch(0.74 0.1 164)"
+            />
+          </a>
+        </div>
+      </section>
+    </div>
+  </MainCard>
+</BaseLayout>

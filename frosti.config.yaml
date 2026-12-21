@@ -38,9 +38,9 @@ site:
       href: /books
       svg: "material-symbols:book-outline-rounded"
       target: _self
-    - id: friend
-      text: Blogroll
-      href: /friend
+    - id: blogroll
+      text: Blog Listesi
+      href: /blogroll
       svg: "material-symbols:supervisor-account-outline-rounded"
       target: _self
     - id: contact
@@ -48,6 +48,11 @@ site:
       href: /contact
       target: _self
       svg: "material-symbols:attach-email-outline-rounded"
+    - id: allpages
+      text: Tüm Sayfalar
+      href: /allpages
+      target: _self
+      svg: "material-symbols:menu-rounded"
 
 # Kullanıcının Kişisel Bilgileri
 user:
