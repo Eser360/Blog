@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
+import MainCard from "@/components/MainCard.astro";
+
+const entry = await getEntry("now", "ai"); // src/content/now/ai.md için
+if (!entry) {
+  throw new Error("Yapay Zeka içeriği bulunamadı.");
+}
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout title="Yapay Zeka">
+  <MainCard
+    title="Yapay Zeka Kullanımı Hakkında"
+    description="Web sitemde üretken yapay zeka araçları (genAI, sohbet botları, LLM'ler olarak da bilinir) hangi amaçlar için kullanıldı."
+    textOverlay="Yapay Zeka"
+    infoIcon="lucide:info"
+  >
+    <div
+      id="content"
+      class="prose max-w-none prose-headings:scroll-mt-20 prose-img:rounded-xl prose-img:mx-auto prose-blockquote:font-normal prose-blockquote:italic"
+    >
+      <Content />
+    </div>
+  </MainCard>
+</BaseLayout>
