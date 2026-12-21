@@ -38,11 +38,6 @@ site:
       href: /books
       svg: "material-symbols:book-outline-rounded"
       target: _self
-    - id: blogroll
-      text: Blog Listesi
-      href: /blogroll
-      svg: "material-symbols:supervisor-account-outline-rounded"
-      target: _self
     - id: allpages
       text: Tüm Sayfalar
       href: /allpages
