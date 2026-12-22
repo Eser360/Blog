@@ -95,7 +95,7 @@ const recentPosts = allPosts
               <div class="flex items-center gap-3 flex-1 min-w-0">
                 <span class="text-sm font-bold text-base-content/50 w-8 shrink-0 text-left">#{totalPosts - index}</span>
                 <a
-                  href={`/blog/${post.slug}`}
+                  href={`/blog/${post.id}`}
                   class="text-base font-medium hover:text-primary transition-colors truncate"
                 >
                   {post.data.title}
@@ -150,7 +150,7 @@ const recentPosts = allPosts
                       <ul class="post-list">
                         {posts.map((post) => (
                           <li class="post-item">
-                            <a href={`/blog/${post.slug}`} class="post-link">
+                            <a href={`/blog/${post.id}`} class="post-link">
                               <span class="post-title">{post.data.title}</span>
                               <span class="post-date">{dayjs(post.data.pubDate).format(DATE_FORMAT)}</span>
                             </a>

@@ -5,7 +5,7 @@ import PostInfo from "@components/widgets/PostInfo.astro";
 import PostFilter from "@components/widgets/PostFilter.astro";
 import RelatedPosts from "@components/widgets/RelatedPosts.astro";
 import BaseCard from "@components/BaseCard.astro";
-import { type CollectionEntry, getCollection } from "astro:content";
+import { type CollectionEntry, getCollection, render } from "astro:content";
 import { getAllPosts, getRelatedPosts } from "@utils/blogUtils";
 import dayjs from "@utils/dayjs";
 import { DATE_FORMAT } from "@config";
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
   const posts = await getCollection("blog");
   const publishedPosts = await getAllPosts();
   return posts.map((blog: CollectionEntry<"blog">) => ({
-    params: { slug: blog.slug },
+    params: { slug: blog.id },
     props: {
       blog,
       relatedPosts: getRelatedPosts(blog, publishedPosts, 4),
@@ -28,10 +28,10 @@ interface Props {
 }
 
 const { blog, relatedPosts } = Astro.props;
-const { Content, remarkPluginFrontmatter, headings } = await blog.render();
+const { Content, remarkPluginFrontmatter, headings } = await render(blog);
 const displayDate = blog.data.pubDate ? dayjs(blog.data.pubDate).format(DATE_FORMAT) : "";
-const image = new URL(`/og/${blog.slug}.png`, Astro.site).toString();
-const url = new URL(`/blog/${blog.slug}`, Astro.url.origin);
+const image = new URL(`/og/${blog.id}.png`, Astro.site).toString();
+const url = new URL(`/blog/${blog.id}`, Astro.url.origin);
 ---
 
 <BaseLayout

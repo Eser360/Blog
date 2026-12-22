@@ -1,5 +1,5 @@
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 /**
  * 获取所有博客文章并根据环境过滤草稿
@@ -59,7 +59,7 @@ export function getRelatedPosts(
   }
 
   const candidates = posts
-    .filter((post) => post.slug !== currentPost.slug)
+    .filter((post) => post.id !== currentPost.id)
     .map((post) => {
       const postCategories: string[] = post.data.categories ?? [];
       const postTags: string[] = post.data.tags ?? [];
@@ -209,7 +209,7 @@ export function generatePageLinks(totalPages: number): {
 export async function getPostsWithStats(posts: CollectionEntry<"blog">[]): Promise<any[]> {
   return Promise.all(
     posts.map(async (blog: CollectionEntry<"blog">) => {
-      const { remarkPluginFrontmatter } = await blog.render();
+      const { remarkPluginFrontmatter } = await render(blog);
       return {
         ...blog,
         remarkPluginFrontmatter: {

@@ -1,3 +1,4 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
@@ -30,9 +31,7 @@ export default defineConfig({
         borderRadius: "0.75rem",
       },
     }),
-    mdx({
-      rehypePlugins: [[rehypeExternalLinks, { target: "_blank", rel: [] }]],
-    }),
+    mdx(),
     icon(),
     terser({
       compress: true,
@@ -45,18 +44,20 @@ export default defineConfig({
     playformCompress(),
   ],
   markdown: {
-    remarkPlugins: [remarkMath, remarkReadingTime],
-    rehypePlugins: [
-      rehypeKatex,
-      [
-        rehypeExternalLinks,
-        {
-          target: "_blank",
-          rel: [],
-          content: { type: "text", value: "↗" },
-        },
+    processor: unified({
+      remarkPlugins: [remarkMath, remarkReadingTime],
+      rehypePlugins: [
+        rehypeKatex,
+        [
+          rehypeExternalLinks,
+          {
+            target: "_blank",
+            rel: [],
+            content: { type: "text", value: "↗" },
+          },
+        ],
       ],
-    ],
+    }),
   },
   trailingSlash: "never", // "or 'always' if you went with tralingSlash"
   vite: {
