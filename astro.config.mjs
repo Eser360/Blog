@@ -41,7 +41,9 @@ export default defineConfig({
     tailwind({
       configFile: "./tailwind.config.mjs",
     }),
-    playformCompress(),
+    playformCompress({
+      CSS: false,
+    }),
   ],
   markdown: {
     processor: unified({
