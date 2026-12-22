@@ -268,7 +268,7 @@ article a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
     text-decoration-color 0.2s ease,
     color 0.2s ease;
 
-  &:nth-of-type(4n + 1) {
+  &:nth-of-type(2n + 1) {
     text-decoration-color: oklch(var(--p)); // 1. renk: Tema birincil rengi
 
     &:hover {
@@ -276,24 +276,8 @@ article a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
     }
   }
 
-  &:nth-of-type(4n + 2) {
+  &:nth-of-type(2n + 2) {
     text-decoration-color: oklch(var(--s)); // 2. renk: Tema ikincil rengi
-
-    &:hover {
-      color: oklch(var(--s));
-    }
-  }
-
-  &:nth-of-type(4n + 3) {
-    text-decoration-color: #38bdf8; // Mavi 3. renk: Tema ikincil rengi
-
-    &:hover {
-      color: oklch(var(--s));
-    }
-  }
-
-  &:nth-of-type(4n + 4) {
-    text-decoration-color: #ec4899; // Pembe 4. renk: Tema ikincil rengi
 
     &:hover {
       color: oklch(var(--s));
