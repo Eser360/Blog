@@ -3,76 +3,193 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
   slug: string;
+  apiUrl?: string;
 }
 
-const { slug } = Astro.props;
-// Worker adresinizi buraya yazın
-const API_URL = "https://blog-likes.esersevinc.workers.dev";
+const { slug, apiUrl = "https://blog-likes.esersevinc.workers.dev" } = Astro.props;
 ---
 
-<button
-  id="like-btn"
-  type="button"
-  data-slug={slug}
-  data-api={API_URL}
-  class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-800/50 text-slate-200 hover:bg-slate-700/60 transition disabled:opacity-75 disabled:cursor-default"
->
-  <Icon class="w-5 h-5 icon-outline" name="material-symbols:favorite-outline-rounded" />
-  <Icon class="w-5 h-5 text-rose-500 icon-filled hidden" name="material-symbols:favorite-rounded" />
-  <span class="like-label font-medium">Beğen</span>
-  <span class="like-count text-sm opacity-80">...</span>
-</button>
+<div class="like-widget flex flex-col items-center justify-center gap-2 not-prose" data-like-widget>
+  <button
+    type="button"
+    class="like-btn btn btn-outline btn-error rounded-full gap-2 px-6 min-h-11"
+    data-slug={slug}
+    data-api-url={apiUrl}
+    aria-pressed="false"
+    aria-label="Bu yazıyı beğen"
+  >
+    <Icon name="ri:heart-line" class="w-5 h-5 like-icon-default" aria-hidden="true" />
+    <Icon name="ri:heart-fill" class="w-5 h-5 like-icon-filled" aria-hidden="true" />
+    <span class="like-label font-medium">Beğen</span>
+    <span class="like-count badge badge-ghost font-semibold tabular-nums" aria-label="Beğeni sayısı">–</span>
+  </button>
+  <span class="like-status text-xs text-base-content/60 min-h-4" role="status" aria-live="polite"></span>
+</div>
+
+<style>
+  .like-icon-filled {
+    display: none;
+  }
+
+  .like-btn[data-liked="true"] {
+    background-color: oklch(var(--er));
+    border-color: oklch(var(--er));
+    color: oklch(var(--erc));
+  }
+
+  .like-btn[data-liked="true"] .like-icon-default {
+    display: none;
+  }
+
+  .like-btn[data-liked="true"] .like-icon-filled {
+    display: inline-block;
+  }
+
+  .like-btn[data-liked="true"] .like-count {
+    background-color: oklch(var(--erc) / 0.2);
+    color: oklch(var(--erc));
+    border-color: transparent;
+  }
+
+  .like-btn.is-popping .like-icon-filled {
+    animation: like-pop 0.35s ease;
+  }
+
+  @keyframes like-pop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.35);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .like-btn.is-popping .like-icon-filled {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
-  const btn = document.getElementById("like-btn") as HTMLButtonElement | null;
+  const STORAGE_PREFIX = "blog_liked_";
 
-  if (btn) {
-    const slug = btn.dataset.slug!;
-    const api = btn.dataset.api!;
-    const countEl = btn.querySelector(".like-count")!;
-    const labelEl = btn.querySelector(".like-label")!;
-    const outlineIcon = btn.querySelector(".icon-outline")!;
-    const filledIcon = btn.querySelector(".icon-filled")!;
-    const storageKey = `liked:${slug}`;
+  function readLiked(slug: string): boolean {
+    try {
+      return localStorage.getItem(`${STORAGE_PREFIX}${slug}`) === "1";
+    } catch {
+      return false;
+    }
+  }
 
-    const setLikedUI = () => {
-      outlineIcon.classList.add("hidden");
-      filledIcon.classList.remove("hidden");
-      labelEl.textContent = "Beğenildi";
-      btn.disabled = true;
-    };
+  function saveLiked(slug: string) {
+    try {
+      localStorage.setItem(`${STORAGE_PREFIX}${slug}`, "1");
+    } catch {
+      // Ignore storage errors (private mode / blocked storage)
+    }
+  }
 
-    // Daha önce bu tarayıcıdan beğenildiyse arayüzü güncelle
-    if (localStorage.getItem(storageKey)) {
-      setLikedUI();
+  function buildEndpoint(apiUrl: string, slug: string): string {
+    const base = apiUrl.replace(/\/+$/, "");
+    return `${base}/api/likes/${encodeURIComponent(slug)}`;
+  }
+
+  function setLikedUI(button: HTMLButtonElement, liked: boolean) {
+    button.dataset.liked = liked ? "true" : "false";
+    button.setAttribute("aria-pressed", liked ? "true" : "false");
+    button.setAttribute("aria-label", liked ? "Bu yazıyı beğendiniz" : "Bu yazıyı beğen");
+    const label = button.querySelector(".like-label");
+    if (label) {
+      label.textContent = liked ? "Beğenildi" : "Beğen";
+    }
+  }
+
+  function setCountUI(button: HTMLButtonElement, count: number) {
+    const countEl = button.querySelector(".like-count");
+    if (countEl && Number.isFinite(count)) {
+      countEl.textContent = String(count);
+    }
+  }
+
+  function setStatus(widget: Element, message: string) {
+    const statusEl = widget.querySelector(".like-status");
+    if (!statusEl) return;
+    statusEl.textContent = message;
+  }
+
+  async function initLikeWidget(widget: Element) {
+    const button = widget.querySelector<HTMLButtonElement>(".like-btn");
+    if (!button || button.dataset.initialized === "true") return;
+    button.dataset.initialized = "true";
+
+    const slug = button.dataset.slug;
+    const apiUrl = button.dataset.apiUrl;
+    if (!slug || !apiUrl) return;
+
+    const endpoint = buildEndpoint(apiUrl, slug);
+    let isLiked = readLiked(slug);
+    let isSubmitting = false;
+
+    setLikedUI(button, isLiked);
+
+    try {
+      const response = await fetch(endpoint, { method: "GET" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = (await response.json()) as { likes?: number };
+      if (typeof data.likes === "number") {
+        setCountUI(button, data.likes);
+      }
+    } catch {
+      const countEl = button.querySelector(".like-count");
+      if (countEl && countEl.textContent === "–") {
+        countEl.textContent = "0";
+      }
     }
 
-    // Güncel sayıyı çek
-    fetch(`${api}?slug=${encodeURIComponent(slug)}`)
-      .then((res) => res.json())
-      .then((data) => {
-        countEl.textContent = data.count ?? 0;
-      })
-      .catch(() => {
-        countEl.textContent = "0";
-      });
+    button.addEventListener("click", async () => {
+      if (isSubmitting) return;
+      if (isLiked) {
+        setStatus(widget, "Bu yazıyı zaten beğendiniz.");
+        return;
+      }
 
-    // Tıklama olayı
-    btn.addEventListener("click", async () => {
-      if (btn.disabled) return;
-      btn.disabled = true;
+      isSubmitting = true;
+      button.setAttribute("aria-busy", "true");
+      setStatus(widget, "");
 
       try {
-        const res = await fetch(`${api}?slug=${encodeURIComponent(slug)}`, {
-          method: "POST",
-        });
-        const data = await res.json();
-        countEl.textContent = data.count ?? countEl.textContent;
-        localStorage.setItem(storageKey, "1");
-        setLikedUI();
+        const response = await fetch(endpoint, { method: "POST" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = (await response.json()) as { likes?: number };
+        if (typeof data.likes === "number") {
+          setCountUI(button, data.likes);
+        }
+        isLiked = true;
+        saveLiked(slug);
+        setLikedUI(button, true);
+        button.classList.remove("is-popping");
+        void button.offsetWidth;
+        button.classList.add("is-popping");
+        setStatus(widget, "Teşekkürler, beğeniniz kaydedildi!");
       } catch {
-        btn.disabled = false;
+        setStatus(widget, "Beğeni şu an kaydedilemedi. Lütfen daha sonra tekrar deneyin.");
+      } finally {
+        isSubmitting = false;
+        button.removeAttribute("aria-busy");
       }
     });
   }
+
+  function initAllLikeButtons() {
+    document.querySelectorAll("[data-like-widget]").forEach((widget) => {
+      void initLikeWidget(widget);
+    });
+  }
+
+  initAllLikeButtons();
+  document.addEventListener("astro:page-load", initAllLikeButtons);
 </script>

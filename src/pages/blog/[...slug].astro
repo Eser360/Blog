@@ -62,8 +62,8 @@ const url = new URL(`/blog/${blog.id}`, Astro.url.origin);
       >
         <Content />
         <!-- Yazı içeriği bittikten sonra -->
-        <div class="mt-8">
-          <LikeButton slug="{post.slug}" />
+        <div class="mt-8 flex justify-center">
+          <LikeButton slug={blog.id} />
         </div>
         <License
           url={url}
