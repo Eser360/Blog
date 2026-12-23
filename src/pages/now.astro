@@ -4,7 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { Icon } from "astro-icon/components";
 import MainCard from "@/components/MainCard.astro";
 
-const entry = await getEntry("now", "index"); // src/content/now/index.md için
+const entry = await getEntry("now", "index"); // src/content/now/index.mdx için
 if (!entry) {
   throw new Error("Now içeriği bulunamadı.");
 }

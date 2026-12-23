@@ -4,6 +4,7 @@ import License from "@components/widgets/License.astro";
 import PostInfo from "@components/widgets/PostInfo.astro";
 import PostFilter from "@components/widgets/PostFilter.astro";
 import RelatedPosts from "@components/widgets/RelatedPosts.astro";
+import LikeButton from "@components/LikeButton.astro";
 import BaseCard from "@components/BaseCard.astro";
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import { getAllPosts, getRelatedPosts } from "@utils/blogUtils";
@@ -60,6 +61,10 @@ const url = new URL(`/blog/${blog.id}`, Astro.url.origin);
         class="prose max-w-none prose-headings:scroll-mt-20 prose-img:rounded-xl prose-img:mx-auto prose-blockquote:font-normal prose-blockquote:italic"
       >
         <Content />
+        <!-- Yazı içeriği bittikten sonra -->
+        <div class="mt-8">
+          <LikeButton slug="{post.slug}" />
+        </div>
         <License
           url={url}
           title={blog.data.title}

@@ -74,8 +74,8 @@ tr:
     noCategory: Hiçbir kategori atanmadı
     categoryCard: Kategoriler
     categoryPage: Kategoriler
-    categoryPageHome: Tüm Kategoriler ve Yazılar
-    totalCategories: Kategori
+    categoryPageHome: Kategoriler ve Yazılar
+    totalCategories: Kat.
     noPosts: Hiçbir gönderi mevcut değil
     archivePage: Arşiv
     totalPosts: Toplam Gönderiler

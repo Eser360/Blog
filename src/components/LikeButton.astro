@@ -1,0 +1,78 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+// Worker adresinizi buraya yazın
+const API_URL = "https://blog-likes.esersevinc.workers.dev";
+---
+
+<button
+  id="like-btn"
+  type="button"
+  data-slug={slug}
+  data-api={API_URL}
+  class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-800/50 text-slate-200 hover:bg-slate-700/60 transition disabled:opacity-75 disabled:cursor-default"
+>
+  <Icon class="w-5 h-5 icon-outline" name="material-symbols:favorite-outline-rounded" />
+  <Icon class="w-5 h-5 text-rose-500 icon-filled hidden" name="material-symbols:favorite-rounded" />
+  <span class="like-label font-medium">Beğen</span>
+  <span class="like-count text-sm opacity-80">...</span>
+</button>
+
+<script>
+  const btn = document.getElementById("like-btn") as HTMLButtonElement | null;
+
+  if (btn) {
+    const slug = btn.dataset.slug!;
+    const api = btn.dataset.api!;
+    const countEl = btn.querySelector(".like-count")!;
+    const labelEl = btn.querySelector(".like-label")!;
+    const outlineIcon = btn.querySelector(".icon-outline")!;
+    const filledIcon = btn.querySelector(".icon-filled")!;
+    const storageKey = `liked:${slug}`;
+
+    const setLikedUI = () => {
+      outlineIcon.classList.add("hidden");
+      filledIcon.classList.remove("hidden");
+      labelEl.textContent = "Beğenildi";
+      btn.disabled = true;
+    };
+
+    // Daha önce bu tarayıcıdan beğenildiyse arayüzü güncelle
+    if (localStorage.getItem(storageKey)) {
+      setLikedUI();
+    }
+
+    // Güncel sayıyı çek
+    fetch(`${api}?slug=${encodeURIComponent(slug)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        countEl.textContent = data.count ?? 0;
+      })
+      .catch(() => {
+        countEl.textContent = "0";
+      });
+
+    // Tıklama olayı
+    btn.addEventListener("click", async () => {
+      if (btn.disabled) return;
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${api}?slug=${encodeURIComponent(slug)}`, {
+          method: "POST",
+        });
+        const data = await res.json();
+        countEl.textContent = data.count ?? countEl.textContent;
+        localStorage.setItem(storageKey, "1");
+        setLikedUI();
+      } catch {
+        btn.disabled = false;
+      }
+    });
+  }
+</script>
