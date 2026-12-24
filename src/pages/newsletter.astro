@@ -34,10 +34,10 @@ import "@/styles/contactedit.scss";
       <hr class="border-0 border-t border-solid border-base-content/20 my-6" />
       <!-- E-posta formu -->
       <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="805a5934-78ad-40bc-be51-41f648fa8a61" />
+        <input type="hidden" name="access_key" value="07253b4e-8bdf-4e52-8739-a02a4801fe0d" />
         <input type="hidden" name="subject" value="Yeni Abone" />
         <input type="hidden" name="from_name" value="Bülten Aboneliği" />
-        <input type="hidden" name="redirect" value="https://esersevinc.com.tr/newsletter" />
+        <input type="hidden" name="redirect" value="https://esersevinc.com.tr/thankyou" />
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
         <!-- More custom ization options available in the docs: https://docs.web3forms.com -->
 
@@ -58,21 +58,18 @@ import "@/styles/contactedit.scss";
         <button class="form-submit" type="submit">Abone Ol</button>
       </form>
       <br />
-    <hr class="border-0 border-t border-solid border-base-content/20 my-6" />
-    <br />
-    <div class="flex flex-col items-center text-center">
-        <h2>
-          E-posta ile abone olmak istemezseniz, bülteni farklı şekilde takip edebilirsiniz.
-        </h2>
+      <hr class="border-0 border-t border-solid border-base-content/20 my-6" />
+      <br />
+      <div class="flex flex-col items-center text-center">
+        <h2>E-posta ile abone olmak istemezseniz, bülteni farklı şekilde takip edebilirsiniz.</h2>
         <br />
         <div id="content" class="prose">
-        <a href="/rss" class="" >RSS üzerinden abone olun</a>
-        <br />
-        <a href="/newsletter">Sayıları web üzerinden görüntüle</a>
+          <a href="/rss" class="">RSS üzerinden abone olun</a>
+          <br />
+          <a href="/newsletter">Sayıları web üzerinden görüntüle</a>
         </div>
         <br />
       </div>
-
     </section>
   </MainCard>
 </BaseLayout>
