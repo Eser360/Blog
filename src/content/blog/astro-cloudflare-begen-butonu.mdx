@@ -1,0 +1,411 @@
+---
+title: "Astro Statik Bloguna Beğen Butonu Ekleme"
+description: "Statik bir Astro blogunda veritabanı kurmadan, Cloudflare Workers ve KV kullanarak sıfır maliyetle, beğen butonu oluşturma rehberi."
+pubDate: 2026-12-24
+categories:
+  - Teknoloji
+tags:
+  - Astro
+  - Cloudflare
+  - Blog
+  - Nasıl Yapılır
+---
+
+Statik bir blog kullanmanın hız, güvenlik ve düşük bakım maliyeti gibi avantajları olmakla birlikte, bir de hiç bitmeyen bir işi var.
+
+Statik bir blogunuz var ise geliştirme ve çeşitli oyuncaklar ekleme süreci hiç bitmiyor diyebilirim, sürekli aklınıza "harika" bir fikir geliyor 😃
+
+Siste statik bir web sitesi oluşturmak istiyor iseniz; blogumu Astro altyapısı ile nasıl oluşturduğum ile ilgili şu iki yazıya bakabilirsiniz.
+
+- [Blogumu Nasıl Oluşturdum?](/blog/blogumu-nasil-olusturdum/)
+- [2026 Biterken Blogdaki Yenilikler ve Gelecek Planları](/blog/yilin-ozeti-blog-2026/)
+
+Ancak iş kullanıcılar ile **etkileşime** girmeye gelince, "**Yorumlar**" veya bu örnekteki gibi  "**Beğen**" butonu eklemek istendiğinde, verilerin bir yerlerde saklanması gerekiyor. Bunun için bir veritabanı, sunucu maliyeti ve bakımı ile uğraşmak yerine ki; sunucular çok dertli işler hiç sevmem, hatta nefret ederim, **Cloudflare Workers + Cloudflare KV** ikilisiyle bu işi çözebiliyoruz.
+
+Yorumları da "**Waline, Vercel ve Neon**" ile hallettim, nasıl yaptığımı ayrıca anlatacağım, anlatmış isem, ilgili yazının linki hemen alt satırda olur, link yok ise henüz yazmamışım demektir.
+
+Bu yazıda, Astro altyapısı ile oluşturduğum bloguma eklediğim beğen butonunu nasıl oluşturduğumu ve dikkat edilmesi gereken detayları anlatmaya çalıştım.
+
+Siz de astro, hugo vb... statik bir alt yapı kullanarak blog tutuyor ya da tutmak istiyor iseniz, size de yol gösterici bir içerik olur diye düşünüyorum.
+
+* * *
+
+## 1. Neden Cloudflare Workers + KV Kullandım
+
+Bir kere statik sitelerde, çıktınız da tamamen statik kalıyor. Ayrıca kişisel bir blog trafiği için limitler de fazlasıyla yeterl, zaten limiti aşıyor iseniz blogunuz da baya baya ziyaretçi alıyordur ve bir şekilde gelir elde ederek aşan limitlerinizi bu gelirler ile karşılayabilirsiniz. Şahsen bu blogdan hiçbir gelir elde etme amacım yok,o yüzden herhangi bir maliyete de girmek istemiyorum. Diğer bir detay ise sunucu maliyeti, bakımı, docker veya veritabanı güncellemeleri ile de uğraşmıyorsunuz. Ve en güzeli de kolay bir şekilde blogunuza entegre edebilirsiniz.
+
+* * *
+
+## 2. Kısaca Mimarinin Çalışma Mantığı
+
+Akış oldukça basit:
+
+```text
+Ziyaretçi (Astro Blog)
+   ├── Sayfa açılınca: GET  https://<worker-adresi>/api/likes/<slug>
+   └── Butona basınca: POST https://<worker-adresi>/api/likes/<slug>
+                                    │
+                                    ▼
+                           Cloudflare Worker (CORS + doğrulama)
+                                    │
+                                    ▼
+                           Cloudflare KV (BLOG_LIKES)
+                           key: <slug>  →  value: "12"
+```
+
+- Her blog yazısının benzersiz kimliği KV'de **key** olarak saklanır.
+- Değer ise toplam beğeni sayısını verir.
+- Aynı tarayıcıdan tekrar tıklanmasını engellemek için istemci tarafında cache kontrol kullanıldı.
+
+* * *
+
+## 3. Adım Adım Cloudflare'de KV ve Worker Kurulumu
+
+### Adım 1: KV Namespace Oluşturma
+
+Cloudflare panelinde **Storage & Databases → KV** bölümünden yeni bir namespace oluşturun (Ben `BLOG_LIKES` adını kullandım).
+
+### Adım 2: Worker Oluşturma ve Binding
+
+1.  **Workers & Pages** bölümünden yeni bir Worker oluşturun (örneğin `blog-likes`).
+2.  Worker ayarlarından **Bindings** kısmına girerek `BLOG_LIKES` adında bir KV binding ekleyin ve oluşturduğunuz namespace'e bağlayın.
+
+### Adım 3: Örnek Worker Kodu (REST + CORS)
+
+Worker'ın tarayıcıdan çağrılabilmesi için **CORS başlıklarını** mutlaka döndürmesi gerekir. Aşağıdaki örnek `/api/likes/:slug` yapısını destekler ve `OPTIONS` (preflight), `GET`, `POST` isteklerini yönetir:
+
+Aşağıdaki kod **Cloudflare Workers** üzerinde çalıştırılır
+
+- Cloudflare dashboard → **Workers & Pages** → oluşturduğunuz Worker (`blog-likes`) → **Edit code** bölümüne girin.
+    - Mevcut `worker.js` / `index.js` içeriğini bu kodla değiştirin ve **Deploy** butonuna tıklayın.
+    - *Kodu Deploy etmeden Önce **Settings → Bindings** kısmından `BLOG_LIKES` KV binding'inin ekli olduğundan emin olun.)*
+
+```js
+const ALLOWED_ORIGINS = [
+  "https://siteniz.com",
+  "https://www.siteniz.com",
+  "http://localhost:4321",
+];
+
+function getCorsHeaders(request) {
+  const origin = request.headers.get("Origin") || "";
+  const allowOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+
+  return {
+    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function jsonResponse(data, status, request) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...getCorsHeaders(request),
+    },
+  });
+}
+
+function extractSlug(url) {
+  const match = url.pathname.match(/^\/api\/likes\/([^/]+)$/);
+  let raw = url.searchParams.get("post");
+
+  if (match) {
+    try {
+      raw = decodeURIComponent(match[1]);
+    } catch {
+      return null;
+    }
+  }
+
+  if (!raw) return null;
+  const cleaned = raw.trim();
+  return /^[a-zA-Z0-9_-]{1,128}$/.test(cleaned) ? cleaned : null;
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: getCorsHeaders(request) });
+    }
+
+    const url = new URL(request.url);
+    const slug = extractSlug(url);
+    if (!slug) {
+      return jsonResponse({ error: "Geçersiz veya eksik slug: /api/likes/:slug" }, 400, request);
+    }
+
+    if (request.method === "POST") {
+      const current = Number(await env.BLOG_LIKES.get(slug)) || 0;
+      const next = current + 1;
+      await env.BLOG_LIKES.put(slug, String(next));
+      return jsonResponse({ post: slug, likes: next }, 200, request);
+    }
+
+    if (request.method === "GET") {
+      const likes = Number(await env.BLOG_LIKES.get(slug)) || 0;
+      return jsonResponse({ post: slug, likes }, 200, request);
+    }
+
+    return jsonResponse({ error: "Method Not Allowed" }, 405, request);
+  },
+};
+```
+
+> **İpucu:** Geliştirme ve hata ayıklama sırasında Worker ayarlarından **Observability (Logs + Traces)** özelliğini açarsanız gelen istekleri ve olası hataları panelden canlı takip edebilirsiniz.
+
+Deploy sonrası Worker adresinizi (ör. `https://blog-likes.<kullanici>.workers.dev`) şu şekilde test edebilirsiniz:
+
+```bash
+curl https://blog-likes.<kullanici>.workers.dev/api/likes/ornek-yazi
+# Yanıt: {"post":"ornek-yazi","likes":0}
+```
+
+* * *
+
+## 4. Astro Tarafında Yapılacak İşlemler
+
+`src/components/LikeButton.astro` dosyasını oluşturup aşağıdaki gibi yapılandırabilirsiniz. Bu bileşen:
+
+- Sayfa yüklendiğinde ve sayfa değiştirildiğinde beğeni sayısını çeker.
+- Butona tıklandığında (`POST`) sayıyı artırır, `localStorage` içine kaydeder ve kalp ikonunda hafif bir animasyon oynatır.
+- Kullanıcının işletim sisteminde hareketi azalt / animasyonu kaldır vb... tercih aktif ise `prefers-reduced-motion: reduce` ile bu kullanıcılarda animasyonu kapatır.
+- Ekran okuyucular için `aria-pressed`, `aria-label` ve `role="status"` kullanır.
+
+```astro
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  slug: string;
+  apiUrl?: string;
+}
+
+const { slug, apiUrl = "https://blog-likes.<kullanici>.workers.dev" } = Astro.props;
+---
+
+<div class="like-widget flex flex-col items-center justify-center gap-2 not-prose" data-like-widget>
+  <button
+    type="button"
+    class="like-btn btn btn-outline btn-error rounded-full gap-2 px-6 min-h-11"
+    data-slug={slug}
+    data-api-url={apiUrl}
+    aria-pressed="false"
+    aria-label="Bu yazıyı beğen"
+  >
+    <Icon name="ri:heart-line" class="w-5 h-5 like-icon-default" aria-hidden="true" />
+    <Icon name="ri:heart-fill" class="w-5 h-5 like-icon-filled" aria-hidden="true" />
+    <span class="like-label font-medium">Beğen</span>
+    <span class="like-count badge badge-ghost font-semibold tabular-nums" aria-label="Beğeni sayısı">–</span>
+  </button>
+  <span class="like-status text-xs text-base-content/60 min-h-4" role="status" aria-live="polite"></span>
+</div>
+
+<style>
+  .like-icon-filled {
+    display: none;
+  }
+
+  .like-btn[data-liked="true"] {
+    background-color: oklch(var(--er));
+    border-color: oklch(var(--er));
+    color: oklch(var(--erc));
+  }
+
+  .like-btn[data-liked="true"] .like-icon-default {
+    display: none;
+  }
+
+  .like-btn[data-liked="true"] .like-icon-filled {
+    display: inline-block;
+  }
+
+  .like-btn[data-liked="true"] .like-count {
+    background-color: oklch(var(--erc) / 0.2);
+    color: oklch(var(--erc));
+    border-color: transparent;
+  }
+
+  .like-btn.is-popping .like-icon-filled {
+    animation: like-pop 0.35s ease;
+  }
+
+  @keyframes like-pop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.35);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .like-btn.is-popping .like-icon-filled {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_PREFIX = "blog_liked_";
+
+  function readLiked(slug: string): boolean {
+    try {
+      return localStorage.getItem(`${STORAGE_PREFIX}${slug}`) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function saveLiked(slug: string) {
+    try {
+      localStorage.setItem(`${STORAGE_PREFIX}${slug}`, "1");
+    } catch {
+      // Gizli sekme veya engellenmiş depolama hatalarını yoksay
+    }
+  }
+
+  function buildEndpoint(apiUrl: string, slug: string): string {
+    const base = apiUrl.replace(/\/+$/, "");
+    return `${base}/api/likes/${encodeURIComponent(slug)}`;
+  }
+
+  function setLikedUI(button: HTMLButtonElement, liked: boolean) {
+    button.dataset.liked = liked ? "true" : "false";
+    button.setAttribute("aria-pressed", liked ? "true" : "false");
+    button.setAttribute("aria-label", liked ? "Bu yazıyı beğendiniz" : "Bu yazıyı beğen");
+    const label = button.querySelector(".like-label");
+    if (label) {
+      label.textContent = liked ? "Beğenildi" : "Beğen";
+    }
+  }
+
+  function setCountUI(button: HTMLButtonElement, count: number) {
+    const countEl = button.querySelector(".like-count");
+    if (countEl && Number.isFinite(count)) {
+      countEl.textContent = String(count);
+    }
+  }
+
+  function setStatus(widget: Element, message: string) {
+    const statusEl = widget.querySelector(".like-status");
+    if (statusEl) statusEl.textContent = message;
+  }
+
+  async function initLikeWidget(widget: Element) {
+    const button = widget.querySelector<HTMLButtonElement>(".like-btn");
+    if (!button || button.dataset.initialized === "true") return;
+    button.dataset.initialized = "true";
+
+    const slug = button.dataset.slug;
+    const apiUrl = button.dataset.apiUrl;
+    if (!slug || !apiUrl) return;
+
+    const endpoint = buildEndpoint(apiUrl, slug);
+    let isLiked = readLiked(slug);
+    let isSubmitting = false;
+
+    setLikedUI(button, isLiked);
+
+    try {
+      const response = await fetch(endpoint, { method: "GET" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = (await response.json()) as { likes?: number };
+      if (typeof data.likes === "number") {
+        setCountUI(button, data.likes);
+      }
+    } catch {
+      const countEl = button.querySelector(".like-count");
+      if (countEl && countEl.textContent === "–") {
+        countEl.textContent = "0";
+      }
+    }
+
+    button.addEventListener("click", async () => {
+      if (isSubmitting) return;
+      if (isLiked) {
+        setStatus(widget, "Bu yazıyı zaten beğendiniz.");
+        return;
+      }
+
+      isSubmitting = true;
+      button.setAttribute("aria-busy", "true");
+      setStatus(widget, "");
+
+      try {
+        const response = await fetch(endpoint, { method: "POST" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = (await response.json()) as { likes?: number };
+        if (typeof data.likes === "number") {
+          setCountUI(button, data.likes);
+        }
+        isLiked = true;
+        saveLiked(slug);
+        setLikedUI(button, true);
+        button.classList.remove("is-popping");
+        void button.offsetWidth;
+        button.classList.add("is-popping");
+        setStatus(widget, "Teşekkürler, beğeniniz kaydedildi!");
+      } catch {
+        setStatus(widget, "Beğeni şu an kaydedilemedi. Lütfen daha sonra tekrar deneyin.");
+      } finally {
+        isSubmitting = false;
+        button.removeAttribute("aria-busy");
+      }
+    });
+  }
+
+  function initAllLikeButtons() {
+    document.querySelectorAll("[data-like-widget]").forEach((widget) => {
+      void initLikeWidget(widget);
+    });
+  }
+
+  initAllLikeButtons();
+  document.addEventListener("astro:page-load", initAllLikeButtons);
+</script>
+```
+
+* * *
+
+## 5. Beğen Butonunu Blog Yazı Şablonuna Ekleme
+
+Yazıların gösterildiği şablonda (`src/pages/blog/[...slug].astro`) bileşeni import edip yazı içeriğinin (`<Content />`) hemen altına ekleyebilirsiniz, yazı biter bitmez beğen butonu görünür, beni blogumdaki örnekte olduğu gibi:
+
+```astro
+---
+import LikeButton from "@components/LikeButton.astro";
+---
+
+<Content />
+
+<div class="mt-8 flex justify-center">
+  <LikeButton slug={blog.id} />
+</div>
+```
+
+> **Astro 7 Notu:** Eski Astro sürümlerinde `blog.slug` kullanılıyordu. Astro 7 ile gelen güncellemede **`blog.id`** olarak değiştiği için `slug={blog.id}` şeklinde geçirmek gerekir. Ayrıca `slug="{blog.id}"` gibi tırnak içinde yazarsanız değer ifade olarak değil, düz metin olarak gönderilir.
+
+* * *
+
+## 6. Kurulum Sırasında Dikkat Edilmesi Gerekenler
+
+Cloud'un yapa zekası, Cloudflare KV'nin iyi bir tutarlılıkla çalışacağını ve işisel bir blog için yeterli olacağını; ancak aynı saniyede yüzlerce eşzamanlı beğeni bekleniyor ise KV yerine Durable Objects veya D1 daha doğru bir tercih olacağını belirtti.
+
+Ayrıca otomatik verilen `workers.dev` url adresi doğrudan çalışıyor; istenir ise kendi alan adınızdan bir alt alan adı (ör. `likes.siteniz.com`) route olarak bağlanabiliyor, tabi bunun için domaininizin nameserver'ları Cloudflare'e yönlendirilmiş olmalı. Ben yönlendirmedim ve gayet iyi çalışıyor.
+
+Hangi yazıya kaç beğeni geldiği görmek için; Cloudflarede menüden Storage & databases > Workers KV > BLOG_LIKES (ya da hangi adı verdiyseniz) > KV Pairs sayfasında blog yazılarının URl adresleri ve gelen beğeni sayısını görebilirsiniz.
+
+Cloudflarede menüden Build > Workers & Pages > blog-likes > Domains alanında Worker URL / Production olanı aktif duruma almalısınız, aksi taktirde Beğeni sayıları görünmeyecektir.
+
+Özetle;  Cloudflare Worker, KV namespace ve Astro bileşeniyle statik blogunuza **veritabansız,** bir şekilde beğen butonu ekleyebilirsiniz. Siz de kendi blogunuza eklerken takıldığınız bir nokta olursa yorum olarak sorularınızı iletebilirsiniz.
+
+Son olarak, içeriği faydalı bulduysanız hemen alttaki "**Beğen**" butonuna tıklamayı unutmayın :)
