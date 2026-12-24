@@ -402,9 +402,10 @@ Cloud'un yapa zekası, Cloudflare KV'nin iyi bir tutarlılıkla çalışacağın
 
 Ayrıca otomatik verilen `workers.dev` url adresi doğrudan çalışıyor; istenir ise kendi alan adınızdan bir alt alan adı (ör. `likes.siteniz.com`) route olarak bağlanabiliyor, tabi bunun için domaininizin nameserver'ları Cloudflare'e yönlendirilmiş olmalı. Ben yönlendirmedim ve gayet iyi çalışıyor.
 
-Hangi yazıya kaç beğeni geldiği görmek için; Cloudflarede menüden Storage & databases > Workers KV > BLOG_LIKES (ya da hangi adı verdiyseniz) > KV Pairs sayfasında blog yazılarının URL adresleri ve gelen beğeni sayısını görebilirsiniz. Ayrıca Metrics sayfasında da toplam beğeni sayısını ve diğer detayları inceleyebilirsiniz.
+Hangi yazıya kaç beğeni geldiği görmek için; Cloudflarede menüden `Storage & databases > Workers KV > BLOG_LIKES (ya da hangi adı verdiyseniz) > KV Pairs` sayfasında blog yazılarının URl adresleri ve gelen beğeni sayısını görebilirsiniz.
 
-Cloudflarede menüden Build > Workers & Pages > blog-likes > Domains alanında Worker URL / Production olanı aktif duruma almalısınız, aksi taktirde Beğeni sayıları görünmeyecektir.
+Cloudflarede menüden `Build > Workers & Pages > blog-likes > Domains` alanında Worker URL / Production olanı aktif duruma almalısınız, aksi taktirde Beğeni sayıları görünmeyecektir.
+
 
 Özetle;  Cloudflare Worker, KV namespace ve Astro bileşeniyle statik blogunuza **veritabansız,** bir şekilde beğen butonu ekleyebilirsiniz. Siz de kendi blogunuza eklerken takıldığınız bir nokta olursa yorum olarak sorularınızı iletebilirsiniz.
 
