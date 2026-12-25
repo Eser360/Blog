@@ -9,9 +9,10 @@ import { DATE_FORMAT } from "@config";
 
 export async function getStaticPaths() {
   const notes = await getCollection("notes");
-  // Prevent numeric slugs (e.g. "2") from colliding with /notes/2 pagination routes.
+  // Prevent numeric slugs (e.g. "2") from colliding with /notes/2 pagination routes,
+  // and let src/pages/notes/[year]/[slug].astro handle year-prefixed notes (e.g. "2026/ornek-not").
   return notes
-    .filter((note: CollectionEntry<"notes">) => !/^\d+$/.test(note.id))
+    .filter((note: CollectionEntry<"notes">) => !note.id.includes("/") && !/^\d+$/.test(note.id))
     .map((note: CollectionEntry<"notes">) => ({
       params: { slug: note.id },
       props: { note },
