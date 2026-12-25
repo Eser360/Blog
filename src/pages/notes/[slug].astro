@@ -1,0 +1,101 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import MainCard from "@components/MainCard.astro";
+import { Icon } from "astro-icon/components";
+import LikeButton from "@components/LikeButton.astro";
+import dayjs from "@utils/dayjs";
+import { DATE_FORMAT } from "@config";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  // Prevent numeric slugs (e.g. "2") from colliding with /notes/2 pagination routes.
+  return notes
+    .filter((note: CollectionEntry<"notes">) => !/^\d+$/.test(note.id))
+    .map((note: CollectionEntry<"notes">) => ({
+      params: { slug: note.id },
+      props: { note },
+    }));
+}
+
+interface Props {
+  note: CollectionEntry<"notes">;
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+const displayDate = dayjs(note.data.pubDate).format(DATE_FORMAT);
+const tags: string[] = note.data.tags ?? [];
+---
+
+<BaseLayout title={note.data.title} description={note.data.description} headings={headings}>
+  <MainCard title={note.data.title} description={note.data.description} infoIcon="lucide:sticky-note">
+    <div class="note-detail">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-base-content/10 pb-4">
+        <span class="inline-flex items-center gap-1.5 text-sm text-base-content/70">
+          <Icon name="lucide:calendar" class="w-4 h-4 note-accent-text" />
+          <time datetime={note.data.pubDate.toISOString()}>{displayDate}</time>
+        </span>
+
+        {
+          tags.length > 0 && (
+            <div class="flex flex-wrap items-center gap-2">
+              {tags.map((tag: string) => (
+                <a
+                  href={`/notes/tag/${tag}`}
+                  class="note-tag inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium transition-colors"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <div
+        id="content"
+        class="prose max-w-none prose-headings:scroll-mt-20 prose-img:rounded-xl prose-img:mx-auto prose-blockquote:font-normal prose-blockquote:italic"
+      >
+        <Content />
+        <!-- Yazı içeriği bittikten sonra -->
+        <div class="mt-8 flex justify-center">
+          <LikeButton slug={note.id} />
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-base-content/10 pt-6">
+        <a
+          href="/notes"
+          class="note-back-link inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-80"
+        >
+          <Icon name="lucide:arrow-left" class="w-4 h-4" />
+          <span>Tüm notlara dön</span>
+        </a>
+      </div>
+    </div>
+  </MainCard>
+</BaseLayout>
+
+<style>
+  .note-detail {
+    --note-accent: #82b490;
+  }
+
+  .note-accent-text,
+  .note-back-link {
+    color: var(--note-accent);
+  }
+
+  .note-tag {
+    background-color: color-mix(in srgb, var(--note-accent) 16%, transparent);
+    color: var(--note-accent);
+    border: 1px solid color-mix(in srgb, var(--note-accent) 30%, transparent);
+    text-decoration: none;
+  }
+
+  .note-tag:hover {
+    background-color: var(--note-accent);
+    color: #fff;
+  }
+</style>

@@ -257,9 +257,9 @@ code pre {
   }
 }
 // Yalnızca blog yazısı gövdesindeki bağlantılar ve footer navigasyon bağlantıları
-.prose a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
-article a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
-.post-content a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary),
+.prose a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
+article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
+.post-content a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
 .footer-links a {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;

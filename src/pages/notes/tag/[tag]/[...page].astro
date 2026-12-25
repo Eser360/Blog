@@ -1,0 +1,140 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { GetStaticPathsOptions, Page as AstroPage } from "astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import MainCard from "@components/MainCard.astro";
+import Pagination from "@components/widgets/Pagination.astro";
+import { Icon } from "astro-icon/components";
+import dayjs from "@utils/dayjs";
+import { DATE_FORMAT } from "@config";
+import { generatePageLinks } from "@utils/blogUtils";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const allNotes = await getCollection("notes");
+  const sortedNotes = allNotes.toSorted(
+    (a: CollectionEntry<"notes">, b: CollectionEntry<"notes">) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  );
+
+  const uniqueTags = [
+    ...new Set(sortedNotes.flatMap((note: CollectionEntry<"notes">) => note.data.tags ?? [])),
+  ];
+
+  return uniqueTags.flatMap((tag: string) => {
+    const filteredNotes = sortedNotes.filter((note: CollectionEntry<"notes">) =>
+      (note.data.tags ?? []).includes(tag),
+    );
+    return paginate(filteredNotes, {
+      params: { tag },
+      pageSize: 10,
+    });
+  });
+}
+
+interface Props {
+  page: AstroPage<CollectionEntry<"notes">>;
+}
+
+const { page } = Astro.props;
+const { tag } = Astro.params as { tag: string };
+const totalPages = Math.max(1, Math.ceil(page.total / page.size));
+const pageLinks = generatePageLinks(totalPages);
+---
+
+<BaseLayout
+  title={`Notlar - #${tag}`}
+  description={`#${tag} etiketine sahip tüm notlar.`}
+>
+  <MainCard
+    title={`#${tag}`}
+    description={`Bu etikete sahip ${page.total} not listeleniyor.`}
+    textOverlay="ETİKET"
+    infoIcon="lucide:tag"
+  >
+    <div class="notes-list flex flex-col gap-4">
+      {
+        page.data.map((note: CollectionEntry<"notes">) => {
+          const displayDate = dayjs(note.data.pubDate).format(DATE_FORMAT);
+          const tags: string[] = note.data.tags ?? [];
+
+          return (
+            <article class="note-card group rounded-xl border border-base-content/10 bg-base-200/40 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-base-content/65 mb-2">
+                <span class="inline-flex items-center gap-1.5">
+                  <Icon name="lucide:calendar" class="w-3.5 h-3.5 note-accent-text" />
+                  <time datetime={note.data.pubDate.toISOString()}>{displayDate}</time>
+                </span>
+
+                {tags.length > 0 && (
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    {tags.map((noteTag: string) => (
+                      <a
+                        href={`/notes/tag/${noteTag}`}
+                        class="note-tag inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors"
+                      >
+                        #{noteTag}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <a href={`/notes/${note.id}`} class="block">
+                <h2 class="text-lg sm:text-xl font-bold text-base-content transition-colors group-hover:text-[var(--note-accent)]">
+                  {note.data.title}
+                </h2>
+                <p class="mt-1.5 text-sm sm:text-base text-base-content/75 leading-relaxed">
+                  {note.data.description}
+                </p>
+              </a>
+            </article>
+          );
+        })
+      }
+
+      <div class="mt-4 pt-4 border-t border-base-content/10">
+        <a
+          href="/notes"
+          class="note-back-link inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-80"
+        >
+          <Icon name="lucide:arrow-left" class="w-4 h-4" />
+          <span>Tüm notlara dön</span>
+        </a>
+      </div>
+    </div>
+  </MainCard>
+
+  <Pagination
+    page={page as any}
+    totalPages={totalPages}
+    pageLinks={pageLinks}
+    baseUrl={`/notes/tag/${tag}`}
+  />
+</BaseLayout>
+
+<style>
+  .notes-list {
+    --note-accent: #82b490;
+  }
+
+  .note-card:hover {
+    border-color: color-mix(in srgb, var(--note-accent) 60%, transparent);
+  }
+
+  .note-accent-text,
+  .note-back-link {
+    color: var(--note-accent);
+  }
+
+  .note-tag {
+    background-color: color-mix(in srgb, var(--note-accent) 16%, transparent);
+    color: var(--note-accent);
+    border: 1px solid color-mix(in srgb, var(--note-accent) 30%, transparent);
+    text-decoration: none;
+  }
+
+  .note-tag:hover {
+    background-color: var(--note-accent);
+    color: #fff;
+  }
+</style>

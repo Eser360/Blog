@@ -36,4 +36,19 @@ const now = defineCollection({
   }),
 });
 
-export const collections = { blog, now };
+const notes = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    tags: z
+      .array(z.string())
+      .refine((items) => new Set(items).size === items.length, {
+        message: "tags must be unique",
+      })
+      .optional(),
+  }),
+});
+
+export const collections = { blog, now, notes };

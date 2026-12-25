@@ -18,25 +18,30 @@ site:
       href: / # Menü öğesi bağlantısının URL'si
       svg: "material-symbols:home-outline-rounded"
       target: _self
-    - id: about
-      text: Hakkımda
-      href: /about
-      svg: "material-symbols:info-outline-rounded"
+    - id: blog
+      text: Blog
+      href: /blog
+      svg: "material-symbols:book-2-outline-rounded"
+      target: _self
+    - id: notes
+      text: Notlar
+      href: /notes
+      svg: "material-symbols:book-outline-rounded"
+      target: _self
+    - id: books
+      text: Kitaplık
+      href: /books
+      svg: "material-symbols:book-outline-rounded"
       target: _self
     - id: now
       text: Şimdi
       href: /now
       svg: "material-symbols:today-outline-rounded"
       target: _self
-    - id: blog
-      text: Blog
-      href: /blog
-      svg: "material-symbols:book-2-outline-rounded"
-      target: _self
-    - id: books
-      text: Kitaplık
-      href: /books
-      svg: "material-symbols:book-outline-rounded"
+    - id: about
+      text: Hakkımda
+      href: /about
+      svg: "material-symbols:info-outline-rounded"
       target: _self
     - id: allpages
       text: Tüm Sayfalar

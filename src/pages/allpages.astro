@@ -18,19 +18,23 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       <section class="py-6">
         <div class="flex flex-col items-center text-center">
           <div id="content" class="prose">
-          <h2
-            class="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-loose"
-          >
-            🌟 Sayfa Dizini
-          </h2>
-          <p class="text-xl text-base-content/80 max-w-3xl mb-8">
-            Burada, blogumdaki tüm sayfalar ve dizinini görebilirsiniz. <a href="/about">Hakkımda</a>, <a
-              href="/now">Şimdi</a
-            > ve <a href="/contact">İletişim</a> gibi sol menüde de gördüğünüz yaygın sayfalar olmakla birlikte, ilginç ve
-            bilgilendirici <a href="/ai">Yapay Zeka</a> ve <a href="/guestbook">Ziyaretçi Defteri</a> gibi sayfalar da var.
-            <br />
-            Kendi blogunuzu oluşturuyor iseniz, size ilham kaynağı olacak harika bir site olan <a href="https://slashpages.net/" target="_blank">Slash Pages</a> sayfasına göz atabilirsiniz.
-          </p>
+            <h2
+              class="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-loose"
+            >
+              🌟 Sayfa Dizini
+            </h2>
+            <p class="text-xl text-base-content/80 max-w-3xl mb-8">
+              Burada, blogumdaki tüm sayfalar ve dizinini görebilirsiniz. <a href="/about">Hakkımda</a>, <a href="/now"
+                >Şimdi</a
+              > ve <a href="/contact">İletişim</a> gibi sol menüde de gördüğünüz yaygın sayfalar olmakla birlikte, ilginç
+              ve bilgilendirici <a href="/ai">Yapay Zeka</a> ve <a href="/guestbook">Ziyaretçi Defteri</a> gibi sayfalar
+              da var.
+              <br />
+              Kendi blogunuzu oluşturuyor iseniz, size ilham kaynağı olacak harika bir site olan <a
+                href="https://slashpages.net/"
+                target="_blank">Slash Pages</a
+              > sayfasına göz atabilirsiniz.
+            </p>
           </div>
         </div>
       </section>
@@ -52,21 +56,30 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             />
           </a>
 
-          <a href="/now" class="block h-full">
-            <FeatureCard
-              title="Şimdi"
-              description="Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı ve hayatımı yansıtacak şekilde düzenli olarak güncellediğim sayfamdır."
-              icon="lucide:clock"
-              color="oklch(0.65 0.2 280)"
-            />
-          </a>
-
           <a href="/blog">
             <FeatureCard
               title="Blog"
               description="Blog yazıları deyip geçmeyeyim, bir tanımı hak ediyor. Kategoriler bazında yazdığım yazıların düzenli olarak listelendiği sayfa."
               icon="lucide:notebook-pen"
               color="oklch(0.6 0.2 160)"
+            />
+          </a>
+
+          <a href="/notes">
+            <FeatureCard
+              title="Notlar"
+              description="Notlar, blog yazısı olarak yazmak istemediğim kısa düşünceler, internet alemindeki tüm gönderiler hakkında yanıtlar olabilir. Yani aklınıza gelebilecek her şey hakkında fikrimi yazabileceğim içerikler."
+              icon="lucide:notebook-pen"
+              color="oklch(0.74 0.1 164)"
+            />
+          </a>
+
+          <a href="/now" class="block h-full">
+            <FeatureCard
+              title="Şimdi"
+              description="Şu anda odaklandığım konuları derlediğim, mevcutta neler yaptığımı ve hayatımı yansıtacak şekilde düzenli olarak güncellediğim sayfamdır."
+              icon="lucide:clock"
+              color="oklch(0.65 0.2 280)"
             />
           </a>
 
@@ -97,7 +110,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             />
           </a>
 
-            <a href="/ai">
+          <a href="/ai">
             <FeatureCard
               title="Yapay Zeka"
               description="Web sitemde üretken yapay zeka araçları (genAI, sohbet botları, LLM'ler olarak da bilinir) hangi amaçlar için kullanıldı."
