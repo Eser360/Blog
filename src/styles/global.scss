@@ -268,7 +268,8 @@ article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-pr
     text-decoration-color 0.2s ease,
     color 0.2s ease;
 
-  &:nth-of-type(4n + 1) {
+  &[data-link-color="1"],
+  &:not([data-link-color]):nth-of-type(4n + 1) {
     text-decoration-color: oklch(var(--p)); // 1. renk: Tema birincil rengi
 
     &:hover {
@@ -276,7 +277,8 @@ article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-pr
     }
   }
 
-  &:nth-of-type(4n + 2) {
+  &[data-link-color="2"],
+  &:not([data-link-color]):nth-of-type(4n + 2) {
     text-decoration-color: oklch(var(--s)); // 2. renk: Tema ikincil rengi
 
     &:hover {
@@ -284,7 +286,8 @@ article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-pr
     }
   }
 
-  &:nth-of-type(4n + 3) {
+  &[data-link-color="3"],
+  &:not([data-link-color]):nth-of-type(4n + 3) {
     text-decoration-color: #38bdf8; // Mavi 3. renk: Tema ikincil rengi
 
     &:hover {
@@ -292,7 +295,8 @@ article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-pr
     }
   }
 
-  &:nth-of-type(4n + 4) {
+  &[data-link-color="4"],
+  &:not([data-link-color]):nth-of-type(4n + 4) {
     text-decoration-color: #ec4899; // Pembe 4. renk: Tema ikincil rengi
 
     &:hover {

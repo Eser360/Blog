@@ -108,6 +108,24 @@ const {
     <MobileTOC headings={headings} showTOC={showTOC} />
 
     <script is:inline>
+      function assignSequentialLinkColors() {
+        const excluded = ":not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link)";
+        const containers = document.querySelectorAll(".prose, article:not(.note-card), .post-content, .footer-links");
+
+        containers.forEach((container) => {
+          const links = container.matches(".footer-links")
+            ? container.querySelectorAll("a")
+            : container.querySelectorAll(`a${excluded}`);
+
+          links.forEach((link, index) => {
+            link.setAttribute("data-link-color", String((index % 4) + 1));
+          });
+        });
+      }
+
+      assignSequentialLinkColors();
+      document.addEventListener("astro:page-load", assignSequentialLinkColors);
+
       document.addEventListener("astro:page-load", () => {
         document.querySelectorAll(".btn-copy").forEach((button) => {
           button.addEventListener("click", async () => {
