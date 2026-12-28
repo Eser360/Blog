@@ -1,6 +1,7 @@
 ---
 interface Props {
   serverURL: string;
+  path?: string;
   lang?: string;
   locale?: Record<string, string>;
   dark?: string;
@@ -71,6 +72,7 @@ const defaultTrLocale: Record<string, string> = {
 
 const {
   serverURL,
+  path,
   lang = "tr",
   locale = lang === "tr" ? defaultTrLocale : undefined,
   dark = "html[data-theme-type='dark']",
@@ -87,9 +89,11 @@ const {
 <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
 
 <script
+  is:inline
   type="module"
   define:vars={{
     serverURL,
+    path,
     lang,
     locale,
     dark,
@@ -102,14 +106,35 @@ const {
 >
   import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
 
-  async function initWaline() {
+  let walineInstance = null;
+
+  function normalizePath(rawPath) {
+    try {
+      const value = rawPath || location.pathname;
+      const parsed = new URL(value, location.origin);
+      return parsed.pathname || "/";
+    } catch {
+      return location.pathname || "/";
+    }
+  }
+
+  function destroyWaline() {
+    if (walineInstance && typeof walineInstance.destroy === "function") {
+      walineInstance.destroy();
+      walineInstance = null;
+    }
+  }
+
+  function initWaline() {
     const container = document.querySelector("#waline-container");
     if (!container) return;
 
-    init({
+    destroyWaline();
+
+    walineInstance = init({
       el: "#waline-container",
       serverURL,
-      path: location.pathname,
+      path: normalizePath(path),
       lang,
       ...(locale ? { locale } : {}),
       dark,
@@ -121,15 +146,8 @@ const {
     });
   }
 
-  document.addEventListener("astro:page-load", () => {
-    initWaline();
-  });
-
-  if (document.readyState !== "loading") {
-    initWaline();
-  } else {
-    document.addEventListener("DOMContentLoaded", initWaline);
-  }
+  document.addEventListener("astro:page-load", initWaline);
+  document.addEventListener("astro:before-swap", destroyWaline);
 </script>
 
 <style>
