@@ -33,16 +33,8 @@ const displayDate = dayjs(note.data.pubDate).format(DATE_FORMAT);
 const tags: string[] = note.data.tags ?? [];
 ---
 
-<BaseLayout
-  title={note.data.title}
-  description={note.data.description}
-  headings={headings}
->
-  <MainCard
-    title={note.data.title}
-    description={note.data.description}
-    infoIcon="lucide:sticky-note"
-  >
+<BaseLayout title={note.data.title} description={note.data.description} headings={headings}>
+  <MainCard title={note.data.title} description={note.data.description} infoIcon="lucide:sticky-note">
     <div class="note-detail">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-base-content/10 pb-4">
         <span class="inline-flex items-center gap-1.5 text-sm text-base-content/70">
@@ -71,6 +63,9 @@ const tags: string[] = note.data.tags ?? [];
         class="prose max-w-none prose-headings:scroll-mt-20 prose-img:rounded-xl prose-img:mx-auto prose-blockquote:font-normal prose-blockquote:italic"
       >
         <Content />
+        <div class="mt-8 flex justify-center">
+          <LikeButton slug={note.id} />
+        </div>
       </div>
 
       <div class="mt-8 border-t border-base-content/10 pt-6">
