@@ -6,7 +6,7 @@ tags:
   - astro
 ---
 
-Geçenlerde şöyle bir yazı paylaşmıştım - [Astro Altyapılı Statik Bloguma Beğen Butonunu Nasıl Ekledim](blog/astro-cloudflare-begen-butonu)
+Geçenlerde şöyle bir yazı paylaşmıştım - [Astro Altyapılı Statik Bloguma Beğen Butonunu Nasıl Ekledim](/blog/astro-cloudflare-begen-butonu)
 
 Bloguma beğen butonu oluşturmak için araştırma yaparken sunucu kurmadan ama veritabanı yöneterek harici bir hizmet almadan uygulanabilecek en iyi ve pratik çözümün bu olduğuna karar vermiştim. Hala aynı fikirdeyim.
 

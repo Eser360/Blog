@@ -1,0 +1,285 @@
+---
+title: "Astro Bloguna Waline Yorum Sistemi Nasıl Eklenir?"
+description: "Statik Astro bloguma açık kaynaklı ve gizlilik dostu Waline yorum sistemini nasıl entegre ettiğimi, Yandex SMTP ile bildirim ve yorum onay (COMMENT_AUDIT) sürecini adım adım anlattım."
+pubDate: 2026-12-28
+categories:
+- Teknoloji
+tags: 
+- astro
+- waline
+- vercel
+- yorum-sistemi
+- rehber
+---
+
+Blogumda kullandığım **Astro** alt yapısı statik site oluşturucu, bu nedenle hız ve sadelik konusunda on numara beş yıldız olsa da iş yorum ve beğeni gibi etkileşime geldiğinde kendi başına yeterli olmuyor, bu özellikler için başka sistemler ile entegre etmek  gerekiyor. Disqus gibi yavaş ve takipçi kodu içeren servisler yerine, açık kaynaklı, hafif ve özellikle veritabanını kendim kontrol edebildiğim **Waline**'i tercih ettim.
+
+*Ayrıca **Beğen** butonu ile ilgili olarak oluşturduğum "[Astro Altyapılı Statik Bloguma Beğen Butonunu Nasıl Ekledim](/blog/astro-cloudflare-begen-butonu/)" içeriğine de bakmanızı öneririm.*
+
+Bu yazıda **blogumda** Waline'i nasıl ayağa kaldırdığımı, Türkçe arayüzü tanımlamasını, yorumları doğrudan yayımlamak yerine önce maill ile bilgi alıp onayıma düşürme (`COMMENT_AUDIT`) ve SMTP ile e-posta bildirimi alma ayarlarını, ayrıca kurulum sırasında karşılaştığım birkaç problemin  çözümünü anlattım.
+
+Siz de Astro altyapısı ile blog yazıyor iseniz, yorum sistemi eklemek için bu yazıyı rehber alabilirsiniz.
+
+* * *
+
+## 1\. Önce Biraz Mimariden Bahsedelim
+
+Waline iki parçadan oluşur:
+
+1.  **Waline Server (Backend):** Yorumları veritabanında tutar, moderasyon (`COMMENT_AUDIT`) ve e-posta bildirimlerini (SMTP) yönetir. Ben bu katmanı **Vercel** üzerinde barındırıyorum.
+    
+    1.  Bunun için öncelikle Vercel'de hesap oluşturun ve ardından "https://waline.js.org/en/guide/get-started/" adresine giderek "**Deploy**" ile sunucunuzu oluşturun. Aynı zamanda linkteki adımları da takip edin.  
+        Veritabanı için ben "Neon" 'un ücretsiz versiyonunu kullandım. Yorumlar için fazlası ile yeterli.
+        
+    2.  | Free Plan | Neon'un ücretsiz plan özellikleri, kredi kartı gerekmiyor. |
+        | --- | --- |
+        | Storage: | 1 GB per project |
+        | Maximum projects: | 100 |
+        | Sizes up to | 2 CU, 8 GB RAM |
+        | Compute time | 100 CU-hours per project |
+        
+2.  **Waline Client (Frontend):** Astro tarafında sadece ilgili yazının altında yorum alanını oluşturan hafif bir bileşendir.
+    
+
+> **Kritik nokta:** E-posta bildirimleri, onay mekanizması ve spam koruması Astro kodunda değil, tamamen **Waline Server ortam değişkenlerinde (**Vercel üzerinde oluşturduğumuz veritabanında**)** yönetilir.
+
+* * *
+
+## 2\. Astro Tarafında Waline Bileşeni
+
+`src/components/Waline.astro` adında bir bileşen oluşturup Türkçe yerelleştirme kodunu doğrudan içine gömdüm.  
+Burada özellikle Astro'nun **View Transitions** (`astro:page-load`) davranışına ve `path` değerinin temizliğine dikkat etmek gerekiyor.
+
+Siz aşağıdaki hazır kodu Waline.astro bileşeninize doğrudan kopyalayabilirsiniz.
+
+```astro
+---
+interface Props {
+  serverURL: string;
+  path?: string;
+  lang?: string;
+  locale?: Record<string, string>;
+  dark?: string;
+  emoji?: string[];
+  meta?: string[];
+  requiredMeta?: string[];
+  reaction?: boolean;
+  pageview?: boolean;
+}
+
+const defaultTrLocale: Record<string, string> = {
+  nick: "Takma Ad",
+  nickError: "Takma ad en az 3 karakter olmalıdır.",
+  mail: "E-posta",
+  mailError: "Lütfen geçerli bir e-posta adresi girin.",
+  link: "Web Sitesi",
+  optional: "İsteğe bağlı",
+  placeholder: "Söz sende. Bir soru, bir yorum, bir not...",
+  sofa: "Henüz yorum yok.",
+  submit: "Gönder",
+  like: "Beğen",
+  cancelLike: "Beğeniyi kaldır",
+  reply: "Yanıtla",
+  cancelReply: "Yanıtı iptal et",
+  comment: "Yorumlar",
+  refresh: "Yenile",
+  more: "Daha fazla yükle...",
+  preview: "Önizleme",
+  emoji: "Emoji",
+  uploadImage: "Görsel Yükle",
+  seconds: "saniye önce",
+  minutes: "dakika önce",
+  hours: "saat önce",
+  days: "gün önce",
+  now: "az önce",
+  uploading: "Yükleniyor",
+  login: "Giriş Yap",
+  logout: "Çıkış Yap",
+  admin: "Yönetici",
+  sticky: "Sabitlendi",
+  word: "Kelime",
+  wordHint: "Lütfen $0 ile $1 kelime arasında bir yorum yazın!\n Mevcut kelime sayısı: $2",
+  anonymous: "Anonim",
+  level0: "Cüceler",
+  level1: "Hobbitler",
+  level2: "Entler",
+  level3: "Büyücüler",
+  level4: "Elfler",
+  level5: "Maiar",
+  gif: "GIF",
+  gifSearchPlaceholder: "GIF Ara",
+  profile: "Profil",
+  approved: "Onaylandı",
+  waiting: "Beklemede",
+  spam: "Spam",
+  unsticky: "Sabitlemeyi kaldır",
+  oldest: "En eski",
+  latest: "En yeni",
+  hottest: "En popüler",
+  reactionTitle: "Ne düşünüyorsunuz?",
+  commentUnderReview:
+    "Yorumunuz inceleme altında ve şu an yalnızca sizin tarafınızdan görülebilir. Onaylandıktan sonra herkese açık hale gelecektir.",
+  subPostComment: "Bu yazının yorumlarına abone ol",
+  subSiteComment: "Bu sitenin yorumlarına abone ol",
+  subscribeToReplies: "Yorumlarınıza gelen yanıtlara abone ol",
+  deleteConfirm: "Bu yorumu silmek istediğinize emin misiniz?",
+};
+
+const {
+  serverURL,
+  path,
+  lang = "tr",
+  locale = lang === "tr" ? defaultTrLocale : undefined,
+  dark = "html[data-theme-type='dark']",
+  emoji = ["https://unpkg.com/@waline/emojis@1.1.0/weibo", "https://unpkg.com/@waline/emojis@1.1.0/bilibili"],
+  meta = ["nick", "mail", "link"],
+  requiredMeta = [],
+  reaction = false,
+  pageview = false,
+} = Astro.props;
+---
+
+<div id="waline-container"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
+
+<script
+  is:inline
+  type="module"
+  define:vars={{
+    serverURL,
+    path,
+    lang,
+    locale,
+    dark,
+    emoji,
+    meta,
+    requiredMeta,
+    reaction,
+    pageview,
+  }}
+>
+  import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+
+  let walineInstance = null;
+
+  function normalizePath(rawPath) {
+    try {
+      const value = rawPath || location.pathname;
+      const parsed = new URL(value, location.origin);
+      return parsed.pathname || "/";
+    } catch {
+      return location.pathname || "/";
+    }
+  }
+
+  function destroyWaline() {
+    if (walineInstance && typeof walineInstance.destroy === "function") {
+      walineInstance.destroy();
+      walineInstance = null;
+    }
+  }
+
+  function initWaline() {
+    const container = document.querySelector("#waline-container");
+    if (!container) return;
+
+    destroyWaline();
+
+    walineInstance = init({
+      el: "#waline-container",
+      serverURL,
+      path: normalizePath(path),
+      lang,
+      ...(locale ? { locale } : {}),
+      dark,
+      emoji,
+      meta,
+      requiredMeta,
+      reaction,
+      pageview,
+    });
+  }
+
+  document.addEventListener("astro:page-load", initWaline);
+  document.addEventListener("astro:before-swap", destroyWaline);
+</script>
+
+<style>
+  #waline-container {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+</style>
+```
+
+&nbsp;
+
+## 3\. Yorumları Onay Kuyruğuna Alma
+
+Gelen her yorumun sitede doğrudan görünmek yerine önce benim onayıma düşmesi için Vercel'deki Waline Server projesinde (**Settings → Environment Variables**) şu değişkeni tanımladım:
+
+Vercel üzerinden yorumlar projenize girdikten sonra sağ üst köşedeki üç nokta ( . . . )'dan Settings seçin, daha sonra açılan sayfada sol taraftaki menüden  Environment'i seçtikten sonra açılan sayfada en üstte yer alan Production'ı seçin. Açılan sayfada da Environment Variables başlığının sağında bulunan "Add Environment Variables" ile yeni değişken tanımlayabilirsiniz.
+
+Kod snippet'i
+
+```
+COMMENT_AUDIT=true
+```
+
+Bu ayar açık olduğunda:
+
+- Ziyaretçi yorum yaptığında kayıt veritabanına **beklemede** statüsüyle düşer.
+    
+- Yorumu yalnızca yorum sahibi ve ben görebilirim.
+    
+- Yönetici panelinden (`https://<waline-sunucu-adresiniz>/ui`) ya da blog üzerinden ilgili yazının altındaki yorum alanından onayladığım anda sitede yayına girer ve herkese görünür olur.
+    
+
+## 4\. SMTP ile E-posta Bildirimi
+
+Waline arka planda **Nodemailer** kullanıyor. Ben yandex üzerinden oluşturduğum domain uzantılı mailimi kullandığım için, Yandex 360 / özel alan adı e-postası için `SMTP_SERVICE=Yandex` yerine doğrudan host ve port belirtmek çok daha sorunsuz çalışıyor. Çünkü hazır ayarlar yandex.ru üzerinden bağlantı kurmaya çalışıyor, Türkiyedeki kullanıcılar yandex.com üzerinden smtp bağlantısı kuruyor.
+
+Vercel'de tanımladığım ortam değişkenleri:
+
+Kod snippet'i
+
+```
+SMTP_HOST=smtp.mailservisiniz.com
+SMTP_PORT=eposta servisinizin port bilgisi (genelde 465)
+SMTP_SECURE=true
+SMTP_USER=eposta@mailservisiniz.com
+SMTP_PASS=eposta ya da uygulama şifresi (bazı mail sunucular smtp bağlantısı için uygulama şifresi oluşturmayı zorunlu tutar)
+SENDER_NAME=Domain Adınız (Örnek:esersevinc.com.tr)
+SENDER_EMAIL=eposta@mailservisiniz.com
+AUTHOR_EMAIL=eposta@mailservisiniz.com
+SITE_NAME=Domain Adınız (Örnek: esersevinc.com.tr)
+SITE_URL=https://domainadınız.com (Örnek: https://esersevinc.com.tr)
+```
+
+**Küçük ama önemli detaylar:**
+
+- `SMTP_PASS` alanına normal hesap şifrenizi değil, Yandex'ten ürettiğiniz **Uygulama Şifresi**'ni yazın.
+    
+- `SMTP_PORT=465` için `SMTP_SECURE=true`, `587` için `false` olmalıdır.
+    
+- `SENDER_EMAIL` ile `SMTP_USER` aynı adresi işaret etmelidir.
+    
+- Değişkenleri kaydettikten sonra Vercel'de mutlaka **Redeploy** yapın; yoksa serverless fonksiyonlar yeni değişkenleri okumaz.
+    
+
+## 5\. Kurulumda Karşılaştığım Hatalar ve Çözümleri
+
+### Hata: Missing credentials for "PLAIN" (EAUTH)
+
+Benim yaptığım hatalardan birisi olan değişken adı uyuşmazlığı, araştırdığımda bir çok kullanıcının bu hataya düştüğünü gözlemledim.  
+Waline **`SMTP_PASSWORD` yerine `SMTP_PASS`** değişkenini okuyor. Değişkenin tanımlı olduğundan ve başında/sonunda boşluk olmadığından emin olup **Redeploy** yaptığınızda sorun çözülüyor.  
+SMTP_PASSWORD tanımlayıp neden test başarısız oldu diye logları incelerken tespit ettim.
+
+### Hata: NotFoundError: url /\[https:/esersevinc.com.tr/...
+
+Waline'in `path` parametresine tam URL gönderildiğinde Koa/Waline yönlendiricisi bunu bozuk bir yol olarak algılayıp 404 döndürüyor. `path` her zaman `/blog/yazi-slug/` gibi **göreli yol** olmalı. Yukarıdaki `normalizePath` fonksiyonu bunu garanti altına alıyor.
+
+## Dip Not
+
+Astro'nun statik hızından ödün vermeden kendi kontrolümde, Türkçe arayüzlü, onay mekanizmalı ve anlık e-posta bildirimli bir yorum altyapısına sahip oldum. Benzer bir kurulum yapıyorsanız, özellikle `COMMENT_AUDIT`, `SMTP_PASS` ve `path` normalizasyonu adımlarını baştan doğru kurgulamak ciddi zaman kazandırıyor.

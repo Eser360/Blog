@@ -9,7 +9,7 @@ tags:
 
 Bu, [**Notlar**](/notes) bölümünü hem test etmek için hem de ilk not girişi için oluşturulan nottur.
 
-Blog yazıları benim için özenle oluşturulmuş, derli toplu yazılarını ifade ediyor. Fakat bununla birlikte sosyal medyada paylaşılmayacak, blog yazısı olarakta yazılamayacak binlerce şey aklımdan uçup gitti.
+[Blog](/blog) yazıları benim için özenle oluşturulmuş, derli toplu yazılarını ifade ediyor. Fakat bununla birlikte zaman içerisinde sosyal medyada paylaşmak istemediğim (toot/tweet serisi pek sevmediğim bir şey), blog yazısı olarak yazılamayacak binlerce şey aklımdan uçup gitti.
 
 [IndieWeb'de sıkça kullanılan](https://indieweb.org/posts#Types_of_Posts) bir içerik yöntemi olan Notlar'ı ben de kendi bloguma ekledim.
 
