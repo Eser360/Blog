@@ -258,7 +258,8 @@ code pre {
 }
 // Yalnızca blog yazısı gövdesindeki bağlantılar ve footer navigasyon bağlantıları
 .prose a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
-article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
+article:not(.note-card)
+  a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
 .post-content a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-primary):not(.note-tag):not(.note-back-link),
 .footer-links a {
   text-decoration-line: underline;
@@ -291,7 +292,7 @@ article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-pr
     text-decoration-color: #38bdf8; // Mavi 3. renk: Tema ikincil rengi
 
     &:hover {
-      color: oklch(var(--s));
+      color: #38bdf8;
     }
   }
 
@@ -300,7 +301,7 @@ article:not(.note-card) a:not(.btn):not(.btn-category):not(.btn-tag):not(.btn-pr
     text-decoration-color: #ec4899; // Pembe 4. renk: Tema ikincil rengi
 
     &:hover {
-      color: oklch(var(--s));
+      color: #ec4899;
     }
   }
 
