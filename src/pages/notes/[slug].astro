@@ -3,7 +3,6 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import MainCard from "@components/MainCard.astro";
 import { Icon } from "astro-icon/components";
-import LikeButton from "@components/LikeButton.astro";
 import dayjs from "@utils/dayjs";
 import { DATE_FORMAT } from "@config";
 
@@ -59,10 +58,6 @@ const tags: string[] = note.data.tags ?? [];
         class="prose max-w-none prose-headings:scroll-mt-20 prose-img:rounded-xl prose-img:mx-auto prose-blockquote:font-normal prose-blockquote:italic"
       >
         <Content />
-        <!-- Beğen Butonu - Yazı içeriği bittikten sonra -->
-        <div class="mt-8 flex justify-center">
-          <LikeButton slug={note.id} />
-        </div>
       </div>
 
       <div class="mt-8 border-t border-base-content/10 pt-6">
