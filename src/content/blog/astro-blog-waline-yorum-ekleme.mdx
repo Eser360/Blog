@@ -1,7 +1,7 @@
 ---
 title: "Astro Bloguna Waline Yorum Sistemi Nasıl Eklenir?"
 description: "Statik Astro bloguma açık kaynaklı ve gizlilik dostu Waline yorum sistemini nasıl entegre ettiğimi, Yandex SMTP ile bildirim ve yorum onay (COMMENT_AUDIT) sürecini adım adım anlattım."
-pubDate: 2026-12-28
+pubDate: 2026-12-29
 categories:
 - Teknoloji
 tags: 
@@ -211,6 +211,21 @@ const {
     margin-bottom: 2rem;
   }
 </style>
+```
+
+&nbsp;
+
+Ayrıca "Yorum" alanının nerede görünmesini istiyor iseniz aşağıdaki kodu oraya yapıştırın.
+
+**Dikkat!**  
+1- URL'yi kendi oluşturduğunuz URL ile değiştirmeyi unutmayın.  
+2- Temanıza uyumlu olması için section'a class ile stil verebilirsiniz.  
+3- Kodu `src/pages/blog/[...slug].astro` bileşeninde <content>den hemen sonrası yazının hemen altına ekler, bazı temalarda -başka bileşenler de olabilir. Benim blogumdaki "paylaş, abone ol vb..." alanlar gibi, bu durumda yorum alanını görünmesini istedğiniz bileşenin içerisin ekleyin.</content>
+
+```
+<section>
+  <Waline serverURL="https://xyzblogyorumlar.vercel.app/">
+</section>
 ```
 
 &nbsp;
