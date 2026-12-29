@@ -16,5 +16,5 @@ Kısa hikaye / öykü okumayı seven birisi olarak, tamamen kısa hikayeler üze
 
 **Bana göre;**
 
-1. Sezonda ki en beğendiğim bölüm "Gerçekten İğrenç Bir Hayat" (1. Sezon 5. bölüm)
+1. Sezonda ki en beğendiğim bölüm "Gerçekten İğrenç Bir Hayat" (1. Sezon 7. bölüm)
 2. Sezonda en beğendiğim bölüm "Mesajınız Var" (2. sezon 7. bölüm)
