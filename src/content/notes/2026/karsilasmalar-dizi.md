@@ -16,5 +16,5 @@ Kısa hikaye / öykü okumayı seven birisi olarak, tamamen kısa hikayeler üze
 
 **Bana göre;**
 
-1. Sezonda ki en güzel bölüm "La Gentil'de Tuhaf Bir Akşam Yemeği" (1. Sezon 5. bölüm)
+1. Sezonda ki en güzel bölüm Gerçekten İğrenç Bir Hayat (1. Sezon 5. bölüm)
 2. Sezonda en güzel bölüm "Mesajınız Var" (2. sezon 7. bölüm)
