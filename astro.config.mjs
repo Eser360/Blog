@@ -23,6 +23,10 @@ export default defineConfig({
       includePaths: ["./src/styles"],
     },
   },
+  server: {
+    port: 1234,
+    host: false, // Yerel ağdaki telefonla test etmek istemezsen false yap
+  },
   integrations: [
     updateConfig(),
     expressiveCode({
